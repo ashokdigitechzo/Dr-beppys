@@ -17,6 +17,9 @@
   .font-featured-sans {
     font-family: var(--font-featured-sans), var(--font-tamil), system-ui, -apple-system, sans-serif;
   }
+  .font-hero-display {
+    font-family: var(--font-hero-display), var(--font-featured-sans), system-ui, sans-serif;
+  }
 }
 
 *,
@@ -833,6 +836,86 @@ html.has-leaf-cursor [contenteditable="true"] {
     z-index: 25;
     transform: translate3d(-66px, -162px, 0) rotate(-32deg) scale(0.85);
   }
+}
+
+/* ───────────── Hero Product Showcase (animated leaves + slow card float) ───────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-branch-sway-left {
+    transform-origin: 0% 15%;
+    animation: heroBranchSway 7s ease-in-out infinite alternate;
+  }
+  .hero-branch-sway-right {
+    transform-origin: 100% 15%;
+    animation: heroBranchSway 8s ease-in-out 0.6s infinite alternate-reverse;
+  }
+  .hero-bg-leaf {
+    position: absolute;
+    will-change: transform, opacity;
+  }
+  .hero-bg-leaf-0 { left: 41%; top: 8%; animation: heroBgLeafFloat 10.5s ease-in-out 0s infinite; }
+  .hero-bg-leaf-1 { left: 49%; top: 14%; animation: heroBgLeafFloat 12s ease-in-out -2.2s infinite; }
+  .hero-bg-leaf-2 { left: 45%; top: 6%; animation: heroBgLeafFloat 11s ease-in-out -4.5s infinite; }
+  .hero-bg-leaf-3 { right: 26%; top: 10%; animation: heroBgLeafFloat 12.5s ease-in-out -6.8s infinite; }
+  .hero-bg-leaf-4 { right: 14%; top: 16%; animation: heroBgLeafFloat 10s ease-in-out -8.1s infinite; }
+  .hero-bg-leaf-5 { left: 39%; top: 34%; animation: heroBgLeafFloat 11.5s ease-in-out -3.4s infinite; }
+  .hero-bg-leaf-6 { left: 58%; top: 26%; animation: heroBgLeafFloat 13s ease-in-out -5.6s infinite; }
+  .hero-bg-leaf-7 { right: 8%; top: 32%; animation: heroBgLeafFloat 11s ease-in-out -9.2s infinite; }
+
+  .hero-card-float-0 { animation: heroCardFloat 6.5s ease-in-out 0s infinite; }
+  .hero-card-float-1 { animation: heroCardFloat 7.2s ease-in-out -1.8s infinite; }
+  .hero-card-float-2 { animation: heroCardFloat 6.8s ease-in-out -3.4s infinite; }
+  .hero-card-float-3 { animation: heroCardFloat 7.5s ease-in-out -5.1s infinite; }
+  .hero-card-float-0:hover,
+  .hero-card-float-1:hover,
+  .hero-card-float-2:hover,
+  .hero-card-float-3:hover {
+    animation-play-state: paused;
+  }
+  .trust-ring-dashed {
+    animation: trustSpinCW 11s linear infinite;
+  }
+  .trust-ring-solid {
+    animation: trustSpinCCW 15s linear infinite;
+  }
+}
+
+.hero-text-outline {
+  -webkit-text-stroke: 6px #faf6df;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 3px 0 rgba(25, 52, 18, 0.14));
+}
+
+.hero-text-outline-lg {
+  -webkit-text-stroke: 7px #faf6df;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 4px 0 rgba(25, 52, 18, 0.16));
+}
+
+.font-hero-script {
+  font-family: var(--font-hero-script), var(--font-caveat), cursive;
+}
+@keyframes trustSpinCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes trustSpinCCW {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+@keyframes heroBranchSway {
+  0% { transform: rotate(-2.5deg) translateY(0); }
+  100% { transform: rotate(2.5deg) translateY(4px); }
+}
+@keyframes heroBgLeafFloat {
+  0% { opacity: 0; transform: translate3d(0, -18px, 0) rotate(-20deg) scale(0.8); }
+  20% { opacity: 0.85; }
+  55% { opacity: 0.78; transform: translate3d(28px, 85px, 0) rotate(24deg) scale(1); }
+  85% { opacity: 0.5; }
+  100% { opacity: 0; transform: translate3d(-12px, 180px, 0) rotate(55deg) scale(0.82); }
+}
+@keyframes heroCardFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -7px, 0); }
 }
 .leaf-shed-particle {
   position: fixed;

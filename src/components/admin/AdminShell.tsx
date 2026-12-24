@@ -51,7 +51,7 @@ const NAV = [
   { label: "Notifications", icon: Bell, href: "/admin/notifications", hasChildren: true },
   { label: "Blog & Marketing", icon: BookOpen, href: "/admin/blog" },
   { label: "Pages & Policies", icon: FileText, href: "/admin/pages" },
-  { label: "Home Hero Slides", icon: GalleryHorizontal, href: "/admin/hero-slides" },
+  { label: "Home Hero Products", icon: GalleryHorizontal, href: "/admin/hero-slides" },
   { label: "Banners & Images", icon: ImageIcon, href: "/admin/banners" },
   { label: "Wholesale Enquiries", icon: Globe, href: "/admin/wholesale" },
   { label: "Reviews", icon: Star, href: "/admin/reviews" },

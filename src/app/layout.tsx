@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Serif_Display, DM_Sans, Caveat, Michroma, Noto_Sans_Tamil, Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
+import { DM_Serif_Display, DM_Sans, Caveat, Michroma, Noto_Sans_Tamil, Playfair_Display, Plus_Jakarta_Sans, Fredoka, Sriracha } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 import { CartDrawer } from "@/components/shop/CartDrawer";
@@ -71,6 +71,20 @@ const featuredSans = Plus_Jakarta_Sans({
   weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
   variable: "--font-featured-sans",
+  display: "swap",
+});
+
+const heroDisplay = Fredoka({
+  weight: ["600", "700"],
+  subsets: ["latin"],
+  variable: "--font-hero-display",
+  display: "swap",
+});
+
+const heroScript = Sriracha({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-hero-script",
   display: "swap",
 });
 
@@ -151,7 +165,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${playfair.variable} ${inter.variable} ${caveat.variable} ${michroma.variable} ${notoTamil.variable} ${featuredSerif.variable} ${featuredSans.variable}`}>
+    <html lang="en" className={`${playfair.variable} ${inter.variable} ${caveat.variable} ${michroma.variable} ${notoTamil.variable} ${featuredSerif.variable} ${featuredSans.variable} ${heroDisplay.variable} ${heroScript.variable}`}>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
         <script

@@ -94,6 +94,7 @@ export const API_PERMISSION_RULES: Rule[] = [
   { prefix: "/api/everyday-needs", methods: MUTATE, permission: "catalog.manage" },
   { prefix: "/api/coupons", methods: MUTATE, permission: "coupons.manage" },
   { prefix: "/api/admin/hero-slides", permission: "content.manage" },
+  { prefix: "/api/admin/hero-products", permission: "content.manage" },
   { prefix: "/api/blog", methods: MUTATE, permission: "content.manage" },
   { prefix: "/api/pages", methods: MUTATE, permission: "content.manage" },
   { prefix: "/api/navigation", methods: MUTATE, permission: "content.manage" },

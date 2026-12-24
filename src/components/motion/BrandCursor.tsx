@@ -11,8 +11,6 @@ import { usePathname } from "next/navigation";
  */
 const INTERACTIVE = 'a, button, [role="button"], [role="tab"], label, select, summary';
 const TEXT_INPUT = 'input, textarea, select, [contenteditable="true"]';
-const GREEN_LEAF_COLORS = ["#144D1E", "#1B5E26", "#236E2D", "#2E7D32", "#388E3C"];
-const SVG_NS = "http://www.w3.org/2000/svg";
 
 type Mode = "idle" | "hover" | "view" | "drag";
 
@@ -23,14 +21,13 @@ function createBreezeLeafNode(x: number, y: number, vx: number, vy: number): HTM
   const dx = Math.max(-44, Math.min(44, -vx * 0.55 + (Math.random() - 0.5) * 36));
   const lift = -(6 + Math.random() * 11);
   const dy = Math.max(-8, Math.min(36, -vy * 0.2 + 14 + Math.random() * 18));
-  const rot0 = (Math.random() - 0.5) * 50;
+  const rot0 = (Math.random() - 0.5) * 60;
   const rot1 = rot0 + (Math.random() > 0.5 ? 1 : -1) * (65 + Math.random() * 85);
-  const scale = 0.85 + Math.random() * 0.45;
-  const dur = 780 + Math.round(Math.random() * 340);
-  const color = GREEN_LEAF_COLORS[Math.floor(Math.random() * GREEN_LEAF_COLORS.length)];
+  const scale = 0.8 + Math.random() * 0.45;
+  const dur = 820 + Math.round(Math.random() * 360);
 
-  el.style.left = `${x + 10 + (Math.random() - 0.5) * 10}px`;
-  el.style.top = `${y + 10 + (Math.random() - 0.5) * 10}px`;
+  el.style.left = `${x + 12 + (Math.random() - 0.5) * 10}px`;
+  el.style.top = `${y + 12 + (Math.random() - 0.5) * 10}px`;
   el.style.setProperty("--dx", `${dx.toFixed(1)}px`);
   el.style.setProperty("--lift", `${lift.toFixed(1)}px`);
   el.style.setProperty("--dy", `${dy.toFixed(1)}px`);
@@ -39,27 +36,16 @@ function createBreezeLeafNode(x: number, y: number, vx: number, vy: number): HTM
   el.style.setProperty("--sc", scale.toFixed(2));
   el.style.setProperty("--dur", `${dur}ms`);
 
-  const svg = document.createElementNS(SVG_NS, "svg");
-  svg.setAttribute("viewBox", "0 0 14 22");
-  svg.setAttribute("width", "13");
-  svg.setAttribute("height", "20");
-
-  const body = document.createElementNS(SVG_NS, "path");
-  body.setAttribute("d", "M7 0.5C12 5 12.8 13.5 7 21C1.2 13.5 2 5 7 0.5Z");
-  body.setAttribute("fill", color);
-  body.setAttribute("stroke", "#FAF8F4");
-  body.setAttribute("stroke-width", "0.7");
-
-  const vein = document.createElementNS(SVG_NS, "path");
-  vein.setAttribute("d", "M7 3V18.5");
-  vein.setAttribute("stroke", "#C8E6C9");
-  vein.setAttribute("stroke-width", "0.85");
-  vein.setAttribute("stroke-linecap", "round");
-  vein.setAttribute("opacity", "0.8");
-
-  svg.appendChild(body);
-  svg.appendChild(vein);
-  el.appendChild(svg);
+  const img = document.createElement("img");
+  img.src = "/images/drbeepys/hero-leaf-single.png";
+  img.alt = "";
+  img.width = 22;
+  img.height = 16;
+  img.style.display = "block";
+  img.style.width = "22px";
+  img.style.height = "auto";
+  img.style.filter = "drop-shadow(0 2px 4px rgba(15, 50, 18, 0.28))";
+  el.appendChild(img);
 
   const cleanup = () => el.remove();
   el.addEventListener("animationend", cleanup, { once: true });
@@ -201,13 +187,10 @@ export function BrandCursor() {
   if (!enabled || isAdmin) return null;
 
   const showLeafPointer = visible && !onTextInput;
-  const mainFill = mode === "hover" ? "#1B5E26" : "#0F3D18";
-  const sideFillLeft = mode === "hover" ? "#267332" : "#154E20";
-  const sideFillRight = mode === "hover" ? "#2E853B" : "#1D6129";
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[9999]">
-      {/* Shedding green leaves trail on cursor movement */}
+      {/* Shedding real photographic leaves trail on cursor movement */}
       <div ref={trailRef} className="absolute inset-0 overflow-hidden" />
 
       {/* Smooth round circle surrounding the cursor */}
@@ -219,7 +202,7 @@ export function BrandCursor() {
         <div className={`leaf-cursor-ring mode-${mode} ${showLeafPointer ? "is-visible" : ""}`} />
       </div>
 
-      {/* Instant-tracking medium dark green 3-leaf joined neem/bamboo cursor */}
+      {/* Instant-tracking real photographic 3-leaf cluster cursor */}
       <div
         ref={pointerRef}
         className="absolute left-0 top-0"
@@ -229,66 +212,31 @@ export function BrandCursor() {
           ref={leafGlyphRef}
           className={`leaf-cursor-pointer mode-${mode} ${showLeafPointer ? "is-visible" : ""}`}
         >
-          <svg viewBox="0 0 38 38" width="38" height="38" className="leaf-cursor-svg">
-            {/* Left joined leaf */}
-            <path
-              d="M4 17C10.5 14.5 17.5 17 21 23.5C14.2 24.8 7.5 22.2 4 17Z"
-              fill={sideFillLeft}
-              stroke="#FFFFFF"
-              strokeWidth="1.5"
-              strokeLinejoin="round"
-            />
-            {/* Right/upper joined leaf */}
-            <path
-              d="M17.5 4C22.2 8.2 24 15.5 21.5 23C16 18.5 14.8 10.8 17.5 4Z"
-              fill={sideFillRight}
-              stroke="#FFFFFF"
-              strokeWidth="1.5"
-              strokeLinejoin="round"
-            />
-            {/* Center primary pointer leaf (tip at 2.5, 2.5) */}
-            <path
-              d="M2.5 2.5C11.5 3.4 20 11 21.5 23.2C12.8 19.8 5.5 12.5 2.5 2.5Z"
-              fill={mainFill}
-              stroke="#FFFFFF"
-              strokeWidth="1.65"
-              strokeLinejoin="round"
-            />
-            {/* Joined stem & bright contrast veins */}
-            <path
-              d="M4.8 4.8C11.5 11.5 17 17.5 21.5 23.2L28 29.8"
-              stroke="#E8F5E9"
-              strokeWidth="1.35"
-              strokeLinecap="round"
-              fill="none"
-            />
-            <path
-              d="M6.8 18C12 19.2 16.8 21.2 21 23.2M18 6.8C19 12.5 20.2 17.8 21.4 22.8"
-              stroke="#C8E6C9"
-              strokeWidth="1.05"
-              strokeLinecap="round"
-              fill="none"
-              opacity="0.92"
-            />
-          </svg>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/drbeepys/hero-leaves-cluster.png"
+            alt=""
+            width={42}
+            height={26}
+            className="leaf-cursor-svg w-[42px] h-auto -rotate-[38deg] origin-top-left"
+          />
           {(mode === "view" || mode === "drag") && (
             <span className="leaf-cursor-badge">{mode === "view" ? "View" : "Drag"}</span>
           )}
         </div>
       </div>
 
-      {/* Click green-leaf burst */}
+      {/* Click green-leaf burst using real leaf sprites */}
       {bursts.map((b) => (
         <span key={b.id} className="brand-cursor-burst" style={{ left: b.x, top: b.y }}>
           {Array.from({ length: 6 }, (_, i) => (
             <span
               key={i}
               className="leaf-burst-leaf"
-              style={{ ["--a" as string]: `${i * 60 + 15}deg`, ["--d" as string]: "24px" }}
+              style={{ ["--a" as string]: `${i * 60 + 15}deg`, ["--d" as string]: "26px" }}
             >
-              <svg viewBox="0 0 10 16" width="8" height="12">
-                <path d="M5 0C9 4 9 11 5 16C1 11 1 4 5 0Z" fill={i % 2 ? "#144D1E" : "#2E7D32"} />
-              </svg>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/drbeepys/hero-leaf-single.png" alt="" width={16} height={12} className="w-4 h-auto" />
             </span>
           ))}
         </span>

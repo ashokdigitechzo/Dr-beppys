@@ -15,143 +15,33 @@ const COMB_FRAMES = [
 const BENEFITS = [
   {
     title: "Pure Neem Wood Craft",
+    shortLines: "Rounded, snag-free neem teeth gentle on every strand.",
     lines:
       "Carved from genuine neem wood with rounded, snag-free teeth. Gentle on every strand without harsh plastic edges.",
     threshold: 0.04,
   },
   {
     title: "Smooth Top-to-Tip Detangling",
+    shortLines: "Glides from crown to ends with less tugging.",
     lines:
       "Glides effortlessly from crown to ends to separate everyday tangles. Helps keep hair neat with less tugging and pulling.",
     threshold: 0.28,
   },
   {
     title: "Coconut Oil & Scalp Friendly",
+    shortLines: "Distributes daily hair oils evenly with a calm feel.",
     lines:
       "Natural wooden teeth pair comfortably with daily oiling rituals. Distributes oils evenly while offering a calming combing feel.",
     threshold: 0.54,
   },
   {
     title: "Timeless Daily Eco Essential",
+    shortLines: "Handcrafted, durable wooden care for everyday use.",
     lines:
       "Handcrafted, durable, and naturally finished for everyday routines. A mindful wooden essential built for long-lasting care.",
     threshold: 0.78,
   },
 ];
-
-const SVG_NS = "http://www.w3.org/2000/svg";
-
-function buildRealisticTextLeafSvg(variant: number): SVGSVGElement {
-  const svg = document.createElementNS(SVG_NS, "svg");
-  svg.setAttribute("class", "ritual-text-leaf-svg");
-
-  const makePath = (d: string, fill: string, stroke?: string, strokeWidth?: string, opacity?: string) => {
-    const p = document.createElementNS(SVG_NS, "path");
-    p.setAttribute("d", d);
-    p.setAttribute("fill", fill);
-    if (stroke) {
-      p.setAttribute("stroke", stroke);
-      p.setAttribute("stroke-linejoin", "round");
-      p.setAttribute("stroke-linecap", "round");
-    }
-    if (strokeWidth) p.setAttribute("stroke-width", strokeWidth);
-    if (opacity) p.setAttribute("opacity", opacity);
-    return p;
-  };
-
-  if (variant === 0) {
-    // Detailed single serrated neem leaflet
-    svg.setAttribute("viewBox", "0 0 28 46");
-    svg.setAttribute("width", "20");
-    svg.setAttribute("height", "32");
-    svg.appendChild(
-      makePath(
-        "M14 2 C16 6.8, 19.2 10, 20.5 13.4 L18.8 14 L21.4 17.5 L19.8 18.2 L22 22 L20.1 22.8 L21.5 26.6 L19.6 27.3 L20.2 31.1 L18.2 31.8 C17 35.4, 15.2 38, 14.3 39.6 L14.6 44.5 L13.4 44.5 L13.7 39.6 C12.2 37.6, 10 34.4, 8.8 30.8 L10.3 30 L8 26.2 L9.7 25.4 L7.8 21.6 L9.6 20.8 L8.4 16.8 L10.2 16 L9.4 12.2 C10.8 8.8, 12.5 5.4, 14 2 Z",
-        "url(#ritual-leaf-grad-a)",
-        "#0A2A10",
-        "0.55"
-      )
-    );
-    svg.appendChild(
-      makePath(
-        "M14 3.5 Q14.4 21 14 43.5 M14 12 L10.6 9.5 M14.1 17.5 L9.8 14.5 M14.2 23 L9.4 19.8 M14.1 13 L18 10.6 M14.2 18.5 L19 15.6 M14.2 24 L19.4 21",
-        "none",
-        "#B9E3B2",
-        "0.65",
-        "0.75"
-      )
-    );
-    return svg;
-  }
-
-  if (variant === 1) {
-    // 2-leaf paired neem sprig
-    svg.setAttribute("viewBox", "0 0 44 50");
-    svg.setAttribute("width", "26");
-    svg.setAttribute("height", "30");
-    svg.appendChild(makePath("M22 20 Q21.5 34 23 47", "none", "#124219", "1.3"));
-    svg.appendChild(
-      makePath(
-        "M7 6 C11.5 8, 16 11.5, 18.5 15.5 L17 16.6 L20.4 20.4 L18.8 21.4 L22 26.5 C17.8 27, 13.5 25.2, 10.5 21.8 L11.8 20.6 L8.5 16.6 L10 15.6 L7.2 11 Z",
-        "url(#ritual-leaf-grad-b)",
-        "#0A2A10",
-        "0.55"
-      )
-    );
-    svg.appendChild(
-      makePath(
-        "M38 11 C33.5 11.5, 29 13.8, 26 17.2 L27.2 18.4 L23.8 21.8 L25 23 L22.2 27.5 C26.2 28.2, 30.8 26.8, 34 23.6 L32.6 22.2 L36 18.5 L34.6 17.4 L37.8 13.5 Z",
-        "url(#ritual-leaf-grad-a)",
-        "#0A2A10",
-        "0.55"
-      )
-    );
-    svg.appendChild(
-      makePath("M8.8 8.2 Q15.5 17 21.8 26.2 M36 12.8 Q29 20 22.4 27.2", "none", "#B9E3B2", "0.65", "0.75")
-    );
-    return svg;
-  }
-
-  // Variant 2: 3-leaf joined neem sprig
-  svg.setAttribute("viewBox", "0 0 50 54");
-  svg.setAttribute("width", "30");
-  svg.setAttribute("height", "33");
-  svg.appendChild(makePath("M25 22 Q24.5 36 25 51", "none", "#124219", "1.4"));
-  svg.appendChild(
-    makePath(
-      "M25 2 C27.2 6.5, 29.5 10, 29.2 13.5 L28 14.2 L29.6 17.5 L28.2 18.2 L29.2 21.8 L27.2 22.5 C26.2 24.8, 25.5 26, 25 26.8 C24.4 25.8, 23.6 24.5, 22.8 22.2 L21 21.5 L22 18 L20.5 17.3 L22.2 13.8 L21 13.2 C21.5 9.6, 23.2 6, 25 2 Z",
-      "url(#ritual-leaf-grad-a)",
-      "#0A2A10",
-      "0.55"
-    )
-  );
-  svg.appendChild(
-    makePath(
-      "M4 17 C8.5 16.2, 13.5 17.2, 17 19.2 L16.2 20.5 L20.2 22.2 L19.2 23.5 L23.8 27.5 C20.5 29, 16.5 29.2, 13 27.6 L13.8 26.3 L9.6 24.5 L10.5 23.2 L6.6 20.6 L7.5 19.5 Z",
-      "url(#ritual-leaf-grad-b)",
-      "#0A2A10",
-      "0.55"
-    )
-  );
-  svg.appendChild(
-    makePath(
-      "M46 16 C41.5 15.5, 36.5 16.8, 33 19 L33.8 20.2 L29.8 22.2 L30.8 23.4 L26 27.5 C29.5 29, 33.5 29, 37 27.4 L36.2 26 L40.2 24.2 L39.2 22.8 L43.2 20 L42.2 18.8 Z",
-      "url(#ritual-leaf-grad-a)",
-      "#0A2A10",
-      "0.55"
-    )
-  );
-  svg.appendChild(
-    makePath(
-      "M25 3.8 V26 M6.2 18.4 Q15 22.8 23.6 27.3 M43.8 17.5 Q35 22.4 26.2 27.3",
-      "none",
-      "#B9E3B2",
-      "0.65",
-      "0.75"
-    )
-  );
-  return svg;
-}
 
 function spawnLeavesFromText(container: HTMLDivElement) {
   const count = 5;
@@ -181,7 +71,19 @@ function spawnLeavesFromText(container: HTMLDivElement) {
     leaf.style.setProperty("--sc", sc.toFixed(2));
     leaf.style.setProperty("--dur", `${dur}ms`);
 
-    leaf.appendChild(buildRealisticTextLeafSvg(i % 3));
+    const img = document.createElement("img");
+    img.src =
+      i % 3 === 1
+        ? "/images/drbeepys/hero-leaves-cluster.png"
+        : "/images/drbeepys/hero-leaf-single.png";
+    img.alt = "";
+    img.width = i % 3 === 1 ? 26 : 22;
+    img.height = 20;
+    img.style.display = "block";
+    img.style.width = i % 3 === 1 ? "26px" : "22px";
+    img.style.height = "auto";
+    img.style.filter = "drop-shadow(0 2px 4px rgba(15, 50, 18, 0.28))";
+    leaf.appendChild(img);
     container.appendChild(leaf);
 
     const cleanup = () => leaf.remove();
@@ -192,6 +94,7 @@ function spawnLeavesFromText(container: HTMLDivElement) {
 
 export const NeemCombRitualSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
+  const stickyRef = useRef<HTMLDivElement>(null);
   const leafLayerRefs = useRef<(HTMLDivElement | null)[]>([]);
   const prevRevealedRef = useRef<boolean[]>([false, false, false, false]);
   const [progress, setProgress] = useState(0);
@@ -207,21 +110,19 @@ export const NeemCombRitualSection: React.FC = () => {
     const measure = () => {
       raf = 0;
       const el = sectionRef.current;
+      const stickyEl = stickyRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
-      const stickyOffset = 98;
-      const stickyHeight = Math.max(560, Math.min(820, window.innerHeight - stickyOffset));
+      const stickyOffset =
+        window.innerWidth >= 1024 ? 98 : window.innerWidth >= 640 ? 94 : 84;
+      const fallbackHeight =
+        window.innerWidth >= 1024
+          ? Math.max(560, Math.min(820, window.innerHeight - stickyOffset))
+          : Math.max(500, window.innerHeight - stickyOffset);
+      const stickyHeight = stickyEl?.offsetHeight || fallbackHeight;
       const totalScrollable = Math.max(1, el.offsetHeight - stickyHeight);
-
-      if (window.innerWidth >= 1024) {
-        // Desktop sticky scroll progress: 0 when pinned cleanly below navbar, 1 at bottom of sticky range
-        const raw = (stickyOffset - rect.top) / totalScrollable;
-        setProgress(Math.max(0, Math.min(1, raw)));
-      } else {
-        // Mobile/tablet non-sticky progress across viewport
-        const raw = (window.innerHeight * 0.7 - rect.top) / Math.max(1, rect.height * 0.8);
-        setProgress(Math.max(0, Math.min(1, raw)));
-      }
+      const raw = (stickyOffset - rect.top) / totalScrollable;
+      setProgress(Math.max(0, Math.min(1, raw)));
     };
 
     const onScroll = () => {
@@ -267,7 +168,7 @@ export const NeemCombRitualSection: React.FC = () => {
     <section
       ref={sectionRef}
       aria-label="Neem Wood Comb Hair Care Ritual"
-      className="relative w-full bg-[#FAF6EE] border-b border-[#E8E1D3] lg:h-[165vh] font-featured-sans"
+      className="relative w-full bg-[#FAF6EE] border-b border-[#E8E1D3] h-[210vh] lg:h-[165vh] font-featured-sans"
     >
       {/* Shared SVG gradients for realistic neem leaves */}
       <svg width="0" height="0" className="absolute" aria-hidden="true">
@@ -285,9 +186,27 @@ export const NeemCombRitualSection: React.FC = () => {
         </defs>
       </svg>
 
-      <div className="relative lg:sticky lg:top-[98px] lg:h-[calc(100vh-98px)] lg:min-h-[560px] lg:max-h-[820px] w-full flex items-center overflow-hidden">
-        {/* Right-Side Natural-Tone Portrait Sequence (NO box/frame, pure edge-feather mask) */}
-        <div className="relative w-full h-[380px] sm:h-[460px] lg:h-full lg:w-[54%] lg:absolute lg:inset-y-0 lg:right-0 order-1 lg:order-3 select-none pointer-events-none lg:[mask-image:linear-gradient(to_right,transparent_0%,black_18%,black_100%)] lg:[-webkit-mask-image:linear-gradient(to_right,transparent_0%,black_18%,black_100%)]">
+      <div
+        ref={stickyRef}
+        className="sticky top-[84px] sm:top-[94px] lg:top-[98px] h-[calc(100dvh-84px)] sm:h-[calc(100dvh-94px)] lg:h-[calc(100vh-98px)] lg:min-h-[560px] lg:max-h-[820px] w-full flex flex-col lg:flex-row lg:items-center overflow-hidden"
+      >
+        {/* Mobile-Only Centered Section Header */}
+        <div className="lg:hidden w-full text-center px-4 pt-2.5 pb-1.5 flex flex-col items-center shrink-0">
+          <div className="inline-flex items-center gap-2 mb-0.5">
+            <span className="w-6 h-[1.5px] bg-[#B81D24]" aria-hidden="true" />
+            <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#B81D24]">
+              PURE NEEM RITUAL
+            </span>
+            <span className="w-6 h-[1.5px] bg-[#B81D24]" aria-hidden="true" />
+          </div>
+          <h2 className="font-featured-serif text-[26px] sm:text-4xl font-extrabold text-[#B81D24] tracking-[-0.02em] leading-[1.08]">
+            Neem Wood Comb
+          </h2>
+        </div>
+
+        <div className="w-full flex flex-col lg:contents flex-1 min-h-0">
+        {/* Right-Side Natural-Tone Portrait Sequence (right below title on mobile; right-side edge-feathered on desktop) */}
+        <div className="relative w-full flex-1 min-h-[280px] sm:min-h-[340px] lg:flex-none lg:min-h-0 lg:h-full lg:w-[54%] lg:absolute lg:inset-y-0 lg:right-0 order-1 lg:order-3 select-none pointer-events-none lg:[mask-image:linear-gradient(to_right,transparent_0%,black_18%,black_100%)] lg:[-webkit-mask-image:linear-gradient(to_right,transparent_0%,black_18%,black_100%)]">
           {COMB_FRAMES.map((src, i) => {
             const isActive = i === activeFrame;
             return (
@@ -320,11 +239,11 @@ export const NeemCombRitualSection: React.FC = () => {
           />
         </div>
 
-        {/* Left & Center Content Container */}
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-8 py-10 lg:py-0 order-2">
-          <div className="flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-5">
-            {/* Far-Left: Rotating Straight Comb PNG + Front/Back 3D Green Wave & Orbiting Neem Leaves */}
-            <div className="relative w-full lg:w-[21%] flex items-center justify-center py-4 lg:py-0 order-2 lg:order-1">
+        {/* Left & Center Content Container (below girl animation on mobile; left/center on desktop) */}
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-8 pt-1.5 pb-16 sm:pb-6 lg:py-0 shrink-0 order-2">
+          <div className="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-5">
+            {/* Far-Left: Rotating Straight Comb PNG + Front/Back 3D Green Wave & Orbiting Neem Leaves (desktop only) */}
+            <div className="hidden lg:flex relative w-full lg:w-[21%] items-center justify-center py-4 lg:py-0 order-2 lg:order-1">
               <div
                 className="relative w-[220px] sm:w-[240px] lg:w-[225px] xl:w-[245px] h-[330px] sm:h-[370px] lg:h-[420px] flex items-center justify-center"
                 style={{
@@ -494,34 +413,34 @@ export const NeemCombRitualSection: React.FC = () => {
               </div>
             </div>
 
-            {/* Middle-Left Column: Red Serif Title + Scroll-Revealing Benefits */}
+            {/* Middle-Left Column: Red Serif Title (desktop) + Scroll-Revealing Benefits */}
             <div className="w-full lg:w-[37%] flex flex-col justify-center order-1 lg:order-2">
-              <div className="inline-flex items-center gap-2.5 mb-2.5">
+              <div className="hidden lg:inline-flex items-center gap-2.5 mb-2.5">
                 <span className="w-7 h-[1.5px] bg-[#B81D24]" aria-hidden="true" />
                 <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#B81D24]">
                   PURE NEEM RITUAL
                 </span>
               </div>
 
-              <h2 className="font-featured-serif text-4xl sm:text-5xl lg:text-[46px] xl:text-[50px] font-extrabold text-[#B81D24] tracking-[-0.02em] leading-[1.08] mb-2.5">
+              <h2 className="hidden lg:block font-featured-serif text-4xl sm:text-5xl lg:text-[46px] xl:text-[50px] font-extrabold text-[#B81D24] tracking-[-0.02em] leading-[1.08] mb-2.5">
                 Neem Wood Comb
               </h2>
 
-              <p className="text-sm sm:text-base font-semibold text-[#1E1916] mb-5 max-w-md">
+              <p className="hidden lg:block text-sm sm:text-base font-semibold text-[#1E1916] mb-5 max-w-md">
                 Gentle, natural combing from crown to tip — crafted for calm everyday hair care.
               </p>
 
-              {/* Progressive 2-line Benefits with text-anchored neem leaf shedding */}
-              <div className="space-y-3.5 mb-6">
+              {/* Progressive 2-line Benefits with text-anchored real neem leaf shedding */}
+              <div className="space-y-1.5 lg:space-y-3.5 mb-2.5 lg:mb-6">
                 {BENEFITS.map((benefit, idx) => {
                   const isShown = Boolean(revealedMask & (1 << idx));
                   return (
                     <div
                       key={benefit.title}
-                      className={`relative pl-4 border-l-2 transition-all duration-500 ease-out ${
+                      className={`relative rounded-xl bg-white/95 border shadow-[0_4px_14px_rgba(30,25,22,0.06)] px-3 py-1.5 text-center lg:rounded-none lg:bg-transparent lg:shadow-none lg:border-0 lg:border-l-2 lg:p-0 lg:pl-4 lg:text-left transition-all duration-500 ease-out ${
                         isShown
-                          ? "opacity-100 translate-y-0 border-[#B81D24]"
-                          : "opacity-15 translate-y-3 border-[#D8CEBA]"
+                          ? "opacity-100 translate-y-0 border-[#B81D24]/35 lg:border-[#B81D24]"
+                          : "opacity-15 translate-y-3 border-[#E8E1D3] lg:border-[#D8CEBA]"
                       }`}
                     >
                       {/* Leaf shedding layer anchored directly to this benefit text */}
@@ -533,10 +452,13 @@ export const NeemCombRitualSection: React.FC = () => {
                         className="pointer-events-none absolute inset-0 overflow-visible z-20"
                       />
 
-                      <h3 className="font-featured-serif text-base sm:text-lg font-bold text-[#1E1916] leading-snug">
+                      <h3 className="font-featured-serif text-[13.5px] sm:text-base lg:text-lg font-bold text-[#1E1916] leading-snug">
                         {benefit.title}
                       </h3>
-                      <p className="text-xs sm:text-[13.5px] text-[#3D352E] leading-relaxed mt-0.5 line-clamp-2 max-w-md">
+                      <p className="lg:hidden text-[11px] text-[#3D352E] leading-tight mt-0.5">
+                        {benefit.shortLines}
+                      </p>
+                      <p className="hidden lg:block text-[13.5px] text-[#3D352E] leading-relaxed mt-0.5 line-clamp-2 max-w-md">
                         {benefit.lines}
                       </p>
                     </div>
@@ -544,7 +466,7 @@ export const NeemCombRitualSection: React.FC = () => {
                 })}
               </div>
 
-              <div className="flex items-center gap-4">
+              <div className="flex items-center justify-center lg:justify-start gap-4">
                 <Link
                   href="/product/dual-tooth-comb"
                   className="btn-shine inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#B81D24] hover:bg-[#96141A] active:scale-[0.98] text-white text-xs sm:text-sm font-semibold shadow-[0_6px_18px_rgba(184,29,36,0.28)] transition-[transform,background-color] duration-fast ease-standard group"
@@ -558,6 +480,7 @@ export const NeemCombRitualSection: React.FC = () => {
               </div>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </section>

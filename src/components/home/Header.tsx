@@ -183,15 +183,8 @@ export const Header: React.FC = () => {
           <div className="max-w-[1320px] mx-auto px-3 sm:px-8 lg:px-12">
             {/* Desktop: 3 columns so the menu sits in the true centre whatever the logo / icon widths are */}
             <div className="flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-2 sm:gap-4 relative">
-              {/* Left: Mobile hamburger & Logo */}
+              {/* Left: Logo */}
               <div className="flex items-center gap-1.5 sm:gap-3 flex-shrink-0 z-10 lg:justify-self-start">
-                <button
-                  onClick={() => setMobileMenuOpen(true)}
-                  className="w-11 h-11 p-2 rounded-xl text-[#1E1916] hover:bg-[#F4F0E7] transition-colors lg:hidden flex items-center justify-center cursor-pointer shrink-0"
-                  aria-label="Open navigation menu"
-                >
-                  <Menu className="w-6 h-6" />
-                </button>
                 <Logo variant="dark" size="md" brandName={storeName} />
               </div>
 
@@ -400,6 +393,14 @@ export const Header: React.FC = () => {
                   <BagIcon />
                   <span className="text-sm font-semibold leading-none hidden sm:inline">Cart</span>
                   <CartCountBadge variant="inline" />
+                </button>
+
+                <button
+                  onClick={() => setMobileMenuOpen(true)}
+                  className="w-10 h-10 p-1.5 rounded-xl text-[#1E1916] hover:bg-[#F4F0E7] transition-colors lg:hidden flex items-center justify-center cursor-pointer shrink-0"
+                  aria-label="Open navigation menu"
+                >
+                  <Menu className="w-6 h-6" />
                 </button>
               </div>
             </div>
