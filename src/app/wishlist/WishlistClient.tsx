@@ -216,8 +216,8 @@ export const WishlistClient: React.FC = () => {
                       )}
                     </div>
 
-                    <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
-                      <div>
+                    <div className="p-5 flex-1 flex flex-col justify-between items-center text-center space-y-3">
+                      <div className="w-full">
                         <span className="text-xs text-stone-400 uppercase font-bold tracking-wider">{p.category}</span>
                         <h3 className="font-bold text-sm sm:text-base text-[#1E1916] mt-0.5 truncate">
                           <Link href={href} className="hover:text-[#B81D24] transition-colors">
@@ -227,11 +227,11 @@ export const WishlistClient: React.FC = () => {
                         <p className="text-xs text-stone-500 mt-0.5">{p.weight}</p>
                       </div>
 
-                      <div className="pt-3 border-t border-stone-100 flex items-center justify-between gap-2">
+                      <div className="pt-3 border-t border-stone-100 w-full flex flex-col items-center gap-2.5">
                         <div>
                           <span className="font-extrabold text-base sm:text-lg text-[#B81D24] tabular-nums">₹{p.price}</span>
                           {p.originalPrice && p.originalPrice > p.price && (
-                            <span className="text-xs text-stone-400 line-through ml-1.5">₹{p.originalPrice}</span>
+                            <span className="text-xs text-stone-400 line-through ml-1.5 tabular-nums">₹{p.originalPrice}</span>
                           )}
                         </div>
 
@@ -241,6 +241,7 @@ export const WishlistClient: React.FC = () => {
                           <Button
                             variant="primary"
                             size="sm"
+                            fullWidth
                             className="min-h-[44px]"
                             onClick={() => handleAddToCart(p)}
                             icon={<ShoppingBag className="w-3.5 h-3.5" aria-hidden="true" />}

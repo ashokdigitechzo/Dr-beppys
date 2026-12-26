@@ -153,7 +153,7 @@ const ShopProductCard: React.FC<{ product: Product; priority?: boolean; featured
       </div>
 
       {/* Body */}
-      <div className="p-3 sm:p-4 flex-1 flex flex-col">
+      <div className="p-3 sm:p-4 flex-1 flex flex-col items-center text-center">
         <p className="text-xs text-stone-400 font-medium uppercase tracking-wider mb-0.5">
           {product.category}
         </p>
@@ -163,7 +163,7 @@ const ShopProductCard: React.FC<{ product: Product; priority?: boolean; featured
           data-card-link
           className="after:absolute after:inset-0 after:z-[1] after:content-['']"
         >
-          <h3 className="font-sans font-bold text-sm text-[#1E1916] group-hover:text-[#B81D24] transition-colors duration-fast line-clamp-2 break-words leading-snug">
+          <h3 className="font-sans font-bold text-sm text-center text-[#1E1916] group-hover:text-[#B81D24] transition-colors duration-fast line-clamp-2 break-words leading-snug">
             {title}
           </h3>
         </Link>
@@ -171,7 +171,7 @@ const ShopProductCard: React.FC<{ product: Product; priority?: boolean; featured
 
         {/* Stars — only on featured cards, and only when real reviews exist */}
         {featured && product.reviewCount > 0 && (
-          <div className="flex items-center gap-1 mt-1.5">
+          <div className="flex items-center justify-center gap-1 mt-1.5">
             <div className="flex" aria-hidden="true">
               {[1, 2, 3, 4, 5].map((s) => (
                 <Star
@@ -184,22 +184,22 @@ const ShopProductCard: React.FC<{ product: Product; priority?: boolean; featured
                 />
               ))}
             </div>
-            <span className="text-xs text-stone-400">
+            <span className="text-xs text-stone-400 tabular-nums">
               {product.rating} ({product.reviewCount})
             </span>
           </div>
         )}
 
         {/* Price */}
-        <div className="flex items-baseline gap-1.5 mt-2 mb-3">
-          <span className="font-bold text-base text-[#B81D24]">₹{product.price}</span>
+        <div className="flex items-baseline justify-center gap-1.5 mt-2 mb-3">
+          <span className="font-bold text-base text-[#B81D24] tabular-nums">₹{product.price}</span>
           {product.originalPrice && product.originalPrice > product.price && (
-            <span className="text-xs text-stone-400 line-through">₹{product.originalPrice}</span>
+            <span className="text-xs text-stone-400 line-through tabular-nums">₹{product.originalPrice}</span>
           )}
         </div>
 
         {/* Add to Cart or Out of Stock */}
-        <div className="mt-auto">
+        <div className="mt-auto w-full">
           {isOutOfStock ? (
             <>
               <Button
@@ -289,7 +289,7 @@ const ShopProductListItem: React.FC<{ product: Product }> = ({ product }) => {
           <p className="text-xs text-stone-400 mt-0.5">{product.weight}</p>
         </div>
         <div className="flex items-center justify-between gap-2 mt-3">
-          <span className="font-bold text-base text-[#B81D24]">₹{product.price}</span>
+          <span className="font-bold text-base text-[#B81D24] tabular-nums">₹{product.price}</span>
           <div className="flex items-center gap-2">
             <button
               type="button"

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Category } from "@/types";
 import { ScrollReveal } from "@/components/common/ScrollReveal";
 import { CategoryVisual } from "@/components/common/CategoryVisual";
+import { SectionLeafBackdrop } from "@/components/motion/SectionLeafBackdrop";
 
 export const ShopByCategory: React.FC<{ initialCategories?: Category[]; productCounts?: Record<string, number> }> = ({ initialCategories }) => {
   const [liveCategories, setLiveCategories] = useState<Category[]>(
@@ -49,14 +50,14 @@ export const ShopByCategory: React.FC<{ initialCategories?: Category[]; productC
     <Link
       key={`${keyPrefix}-${category.id}`}
       href={`/category/${category.slug}`}
-      className="group relative flex flex-col w-[170px] sm:w-[190px] lg:w-[205px] shrink-0 bg-white rounded-2xl border border-[#ECE6DA] hover:border-[#C59B27]/80 shadow-[0_4px_16px_rgba(30,25,22,0.05)] hover:shadow-card-hover transition-[transform,border-color,box-shadow] duration-300 ease-standard hover:-translate-y-1 active:scale-[0.97] overflow-hidden"
+      className="group relative flex flex-col w-[175px] sm:w-[195px] lg:w-[210px] shrink-0 rounded-2xl bg-[#FDF8EC] p-2.5 border border-[#F2E6CD] hover:border-[#8DB466] shadow-[0_8px_22px_rgba(30,25,22,0.06)] hover:shadow-[0_14px_28px_rgba(22,74,24,0.12)] transition-[transform,border-color,box-shadow] duration-300 ease-standard hover:-translate-y-1 active:scale-[0.97]"
     >
-      <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#F4F0E7]">
+      <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-[#F6E9D2]">
         <CategoryVisual
           src={category.image || "/images/drbeepys/cat-daily-essentials.jpg"}
           alt={category.name}
           slug={category.slug}
-          sizes="(min-width: 1024px) 205px, (min-width: 640px) 190px, 170px"
+          sizes="(min-width: 1024px) 210px, (min-width: 640px) 195px, 175px"
         />
         {/* White sheen on image only: sweeps left -> right on hover; resets without reversing on leave */}
         <span
@@ -65,10 +66,14 @@ export const ShopByCategory: React.FC<{ initialCategories?: Category[]; productC
         />
       </div>
 
-      <div className="px-3 py-3 flex-1 flex items-center justify-center text-center bg-white min-h-[56px]">
-        <p className="font-featured-sans text-[13.5px] sm:text-[14.5px] font-bold text-[#1E1916] group-hover:text-[#B81D24] transition-colors leading-snug line-clamp-2">
+      <div className="pt-2.5 pb-1 px-1 flex-1 flex flex-col items-center justify-center text-center gap-0.5 min-h-[58px]">
+        <p className="font-featured-sans text-[13.5px] sm:text-[14.5px] font-bold text-[#1A1612] group-hover:text-[#164A18] transition-colors leading-snug line-clamp-1">
           {category.name}
         </p>
+        <span className="font-featured-sans inline-flex items-center gap-1 text-[11.5px] sm:text-xs font-semibold text-[#2E3B25] group-hover:text-[#164A18] transition-colors">
+          <span>Shop Now</span>
+          <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+        </span>
       </div>
     </Link>
   );
@@ -78,19 +83,23 @@ export const ShopByCategory: React.FC<{ initialCategories?: Category[]; productC
       id="categories"
       className="py-12 sm:py-16 relative overflow-hidden bg-[#FAF6EE] border-b border-[#E8E1D3] font-featured-sans"
     >
+      <SectionLeafBackdrop side="left" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="flex flex-col items-center text-center mb-8 sm:mb-10">
           <ScrollReveal className="flex flex-col items-center">
             <div className="inline-flex items-center gap-3 mb-1.5">
-              <span className="w-8 sm:w-10 h-[1.5px] bg-[#B81D24]" aria-hidden="true" />
-              <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#B81D24]">
-                EXPLORE OUR RANGE
+              <span className="w-8 sm:w-10 h-[1.5px] bg-[#9A742B]" aria-hidden="true" />
+              <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#9A742B]">
+                OUR CATEGORIES
               </span>
-              <span className="w-8 sm:w-10 h-[1.5px] bg-[#B81D24]" aria-hidden="true" />
+              <span className="w-8 sm:w-10 h-[1.5px] bg-[#9A742B]" aria-hidden="true" />
             </div>
-            <h2 className="font-featured-serif text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#1E1916] tracking-[-0.02em] leading-tight">
-              Shop by Category
+            <h2 className="font-featured-serif text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#164A18] tracking-[-0.02em] leading-tight">
+              Featured Categories
             </h2>
+            <p className="font-featured-sans text-sm sm:text-[15px] text-[#3B332A] mt-1.5 max-w-xl">
+              Discover our wide range of natural and eco-friendly products
+            </p>
           </ScrollReveal>
         </div>
 

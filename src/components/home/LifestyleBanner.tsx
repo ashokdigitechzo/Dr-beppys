@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Leaf, Sparkles, ShieldCheck, Globe } from "lucide-react";
 import { ScrollReveal } from "@/components/common/ScrollReveal";
+import { SectionLeafBackdrop } from "@/components/motion/SectionLeafBackdrop";
 
 const HIGHLIGHTS = [
   {
@@ -38,6 +39,7 @@ export const LifestyleBanner: React.FC<LifestyleBannerProps> = ({ imageSrc }) =>
 
   return (
     <section className="py-14 sm:py-20 bg-[#F4F0E7] border-t border-[#E8E1D3] relative overflow-hidden">
+      <SectionLeafBackdrop side="left" />
       {/* Center timeline milestone node (desktop lg+) */}
       <div
         aria-hidden="true"
@@ -49,31 +51,30 @@ export const LifestyleBanner: React.FC<LifestyleBannerProps> = ({ imageSrc }) =>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
           {/* Left Column */}
-          <div className="lg:col-span-6 flex flex-col justify-center">
+          <div className="lg:col-span-6 flex flex-col justify-center items-center text-center lg:items-start lg:text-left">
             <ScrollReveal>
-            <div className="inline-flex items-center gap-2 mb-4 self-start">
-              <span className="flex h-2 w-2 rounded-full bg-[#B81D24]" />
-              <span className="text-xs font-accent uppercase text-[#9E7B1B]">
+            <div className="inline-flex items-center justify-center lg:justify-start gap-2.5 mb-3 self-center lg:self-start">
+              <span className="w-7 h-[1.5px] bg-[#9A742B]" aria-hidden="true" />
+              <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#9A742B]">
                 Retail &amp; Export
               </span>
             </div>
 
-            <div className="relative pl-5 mb-5">
-              <span className="absolute left-0 top-1 bottom-1 w-1 rounded-full bg-gradient-to-b from-[#B81D24] to-[#C59B27]" />
-              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1E1916] tracking-tight leading-[1.12]">
-                Thoughtful Essentials for{" "}
-                <span className="text-[#B81D24]">Everyday Living</span>
+            <div className="relative pl-0 lg:pl-5 mb-5">
+              <span className="hidden lg:block absolute left-0 top-1 bottom-1 w-1 rounded-full bg-gradient-to-b from-[#164A18] to-[#9A742B]" />
+              <h2 className="font-featured-serif text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#164A18] tracking-[-0.02em] leading-[1.12]">
+                Thoughtful Essentials for Everyday Living
               </h2>
             </div>
             </ScrollReveal>
 
-            <p className="text-base text-[#66584E] leading-relaxed max-w-md mb-7 pl-1">
+            <p className="text-base text-[#66584E] leading-relaxed max-w-md mx-auto lg:mx-0 mb-7 pl-0 lg:pl-1">
               Whether shopping for your daily personal care routine or enquiring about export
               and wholesale supply, Dr Beppy&apos;s brings together eco-conscious utility and
               timeless Indian craft.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 mb-8 pl-1">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-8 pl-0 lg:pl-1">
               <Link
                 href="/shop"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[44px] rounded-full bg-[#B81D24] hover:bg-[#96141A] text-white font-semibold text-sm transition-colors duration-fast shadow-sm group"

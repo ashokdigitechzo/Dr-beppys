@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { CheckCircle } from "lucide-react";
+import { SectionLeafBackdrop } from "@/components/motion/SectionLeafBackdrop";
 
 interface CommunityBannerProps {
   bgImage?: string;
@@ -45,6 +46,7 @@ export const CommunityBanner: React.FC<CommunityBannerProps> = ({ bgImage }) => 
 
   return (
     <section className="relative w-full overflow-hidden border-t border-[#E8E1D3] py-8 sm:py-10 bg-[#1E1916]">
+      <SectionLeafBackdrop variant="dark" side="left" />
       <div className="absolute inset-0 pointer-events-none z-0 opacity-40 overflow-hidden">
         <Image
           data-parallax="0.07"
@@ -59,13 +61,16 @@ export const CommunityBanner: React.FC<CommunityBannerProps> = ({ bgImage }) => 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="text-center md:text-left">
-            <p className="text-xs font-accent uppercase text-[#C59B27] mb-1">
-              STAY CONNECTED
-            </p>
-            <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#FAF8F4] tracking-tight">
+            <div className="inline-flex items-center gap-2.5 mb-1">
+              <span className="w-6 h-[1.5px] bg-[#C59B27]" aria-hidden="true" />
+              <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#C59B27]">
+                STAY CONNECTED
+              </span>
+            </div>
+            <h2 className="font-featured-serif text-2xl sm:text-3xl font-bold text-[#A5D6A7] tracking-[-0.02em]">
               Join the Dr Beppy&apos;s Journal &amp; Offers List
             </h2>
-            <p className="text-[#CFC6B8] text-sm sm:text-base mt-1">
+            <p className="font-featured-sans text-[#CFC6B8] text-sm sm:text-base mt-1">
               Updates on new category launches, care guides, and introductory offers.
             </p>
           </div>

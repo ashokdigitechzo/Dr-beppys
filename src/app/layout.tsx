@@ -61,7 +61,7 @@ const michroma = Michroma({
 });
 
 const featuredSerif = Playfair_Display({
-  weight: ["600", "700", "800"],
+  weight: ["400", "500", "600", "700", "800"],
   subsets: ["latin"],
   variable: "--font-featured-serif",
   display: "swap",

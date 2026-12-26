@@ -94,7 +94,7 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="bg-[#1E1916] text-[#ECE6D8] pt-14 pb-8 relative overflow-hidden border-t border-[#C59B27]/25">
+    <footer className="bg-[#1E1916] text-[#ECE6D8] pt-14 pb-8 relative z-10 overflow-hidden border-t border-[#C59B27]/25">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-6 pb-12 border-b border-white/10">
           {/* Brand Summary */}
@@ -155,7 +155,7 @@ export const Footer: React.FC = () => {
               {storeSettings.storePhone && (
                 <li className="flex items-center gap-2">
                   <Phone className="w-4 h-4 text-[#C59B27] shrink-0" />
-                  <a href={`tel:${storeSettings.storePhone.replace(/\s+/g, "")}`} className="hover:text-[#E8D399]">
+                  <a href={`tel:${storeSettings.storePhone.replace(/\s+/g, "")}`} className="hover:text-[#E8D399] tabular-nums">
                     {storeSettings.storePhone}
                   </a>
                 </li>

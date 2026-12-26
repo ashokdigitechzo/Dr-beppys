@@ -120,10 +120,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, priority = fa
       </div>
 
       {/* Card Body */}
-      <div className="pt-3 pb-0.5 px-0.5 flex-1 flex flex-col justify-between bg-white">
-        <div>
+      <div className="pt-3 pb-0.5 px-0.5 flex-1 flex flex-col justify-between items-center text-center bg-white">
+        <div className="w-full flex flex-col items-center">
           {product.reviewCount > 0 && (
-            <div className="flex items-center gap-1.5 mb-1.5">
+            <div className="flex items-center justify-center gap-1.5 mb-1.5">
               <div className="flex items-center gap-0.5" aria-hidden="true">
                 {[1, 2, 3, 4, 5].map((s) => (
                   <Star
@@ -151,14 +151,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, priority = fa
             data-card-link
             className="after:absolute after:inset-0 after:z-[1] after:content-['']"
           >
-            <h3 className="font-featured-sans font-bold text-[15px] text-[#1E1916] group-hover:text-[#B81D24] transition-colors duration-fast line-clamp-2 leading-snug min-h-[2.625rem]">
+            <h3 className="font-featured-sans font-bold text-[15px] text-center text-[#1E1916] group-hover:text-[#B81D24] transition-colors duration-fast line-clamp-2 leading-snug min-h-[2.625rem]">
               {displayedTitle}
             </h3>
           </Link>
         </div>
 
-        <div className="mt-2.5">
-          <div className="flex items-baseline gap-2 mb-3">
+        <div className="mt-2.5 w-full">
+          <div className="flex items-baseline justify-center gap-2 mb-3">
             <span className="font-featured-sans tabular-nums font-bold text-xl text-[#1E1916] tracking-tight">
               ₹{product.price}
             </span>

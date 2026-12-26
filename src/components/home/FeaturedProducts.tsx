@@ -4,6 +4,7 @@ import { ChevronRight } from "lucide-react";
 import { getProductsFromDb } from "@/lib/products-store";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { ScrollReveal } from "@/components/common/ScrollReveal";
+import { SectionLeafBackdrop } from "@/components/motion/SectionLeafBackdrop";
 
 export const FeaturedProducts = async () => {
   const published = await getProductsFromDb("published");
@@ -14,17 +15,18 @@ export const FeaturedProducts = async () => {
 
   return (
     <section className="py-12 sm:py-16 bg-[#FAF6EE] relative overflow-hidden border-b border-[#E8E1D3] font-featured-sans">
+      <SectionLeafBackdrop side="right" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="relative flex flex-col items-center mb-8 sm:mb-10">
           <ScrollReveal className="flex flex-col items-center text-center">
             <div className="inline-flex items-center gap-3 mb-1.5">
-              <span className="w-8 sm:w-10 h-[1.5px] bg-[#B81D24]" aria-hidden="true" />
-              <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#B81D24]">
+              <span className="w-8 sm:w-10 h-[1.5px] bg-[#9A742B]" aria-hidden="true" />
+              <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#9A742B]">
                 OUR BEST SELLERS
               </span>
-              <span className="w-8 sm:w-10 h-[1.5px] bg-[#B81D24]" aria-hidden="true" />
+              <span className="w-8 sm:w-10 h-[1.5px] bg-[#9A742B]" aria-hidden="true" />
             </div>
-            <h2 className="font-featured-serif text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#1E1916] tracking-[-0.02em] leading-tight">
+            <h2 className="font-featured-serif text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#164A18] tracking-[-0.02em] leading-tight">
               Featured Essentials
             </h2>
           </ScrollReveal>

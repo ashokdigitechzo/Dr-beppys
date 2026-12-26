@@ -6,7 +6,7 @@
    weight is pinned to 400 (no synthetic bold) and tracking stays tight because the face is wide. */
 @layer utilities {
   .font-accent {
-    font-family: var(--font-michroma), var(--font-inter), system-ui, sans-serif;
+    font-family: var(--font-featured-serif), Georgia, Cambria, serif;
     font-weight: 400;
     font-synthesis: none;
     letter-spacing: 0.06em;
@@ -15,10 +15,15 @@
     font-family: var(--font-featured-serif), Georgia, Cambria, serif;
   }
   .font-featured-sans {
-    font-family: var(--font-featured-sans), var(--font-tamil), system-ui, -apple-system, sans-serif;
+    font-family: var(--font-featured-serif), var(--font-tamil), Georgia, Cambria, serif;
   }
   .font-hero-display {
     font-family: var(--font-hero-display), var(--font-featured-sans), system-ui, sans-serif;
+  }
+  .tabular-nums {
+    font-family: var(--font-featured-sans), var(--font-inter), system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums lining-nums;
+    font-weight: 700;
   }
 }
 
@@ -26,6 +31,18 @@
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+html,
+body {
+  font-family: var(--font-featured-serif), var(--font-tamil), Georgia, Cambria, serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
 :root {
@@ -709,7 +726,7 @@ html.has-leaf-cursor [contenteditable="true"] {
   border-radius: 999px;
   background: rgba(15, 45, 20, 0.92);
   color: #e8d399;
-  font-family: var(--font-featured-sans), var(--font-inter), sans-serif;
+  font-family: var(--font-featured-serif), Georgia, Cambria, serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -876,6 +893,45 @@ html.has-leaf-cursor [contenteditable="true"] {
   }
   .trust-ring-solid {
     animation: trustSpinCCW 15s linear infinite;
+  }
+
+  .section-fall-leaf {
+    position: absolute;
+    top: -8vh;
+    will-change: transform, opacity;
+  }
+  .section-fall-leaf-0 { left: 5%; width: 22px; animation: sectionLeafFall 14s linear 0s infinite; }
+  .section-fall-leaf-1 { left: 16%; width: 18px; animation: sectionLeafFall 16s linear -3.2s infinite; }
+  .section-fall-leaf-2 { left: 28%; width: 24px; animation: sectionLeafFall 15s linear -6.8s infinite; }
+  .section-fall-leaf-3 { left: 41%; width: 19px; animation: sectionLeafFall 17s linear -2.1s infinite; }
+  .section-fall-leaf-4 { left: 53%; width: 21px; animation: sectionLeafFall 14.5s linear -9.4s infinite; }
+  .section-fall-leaf-5 { left: 65%; width: 17px; animation: sectionLeafFall 16.5s linear -4.8s infinite; }
+  .section-fall-leaf-6 { left: 76%; width: 22px; animation: sectionLeafFall 15.5s linear -11.2s infinite; }
+  .section-fall-leaf-7 { left: 86%; width: 18px; animation: sectionLeafFall 14s linear -7.5s infinite; }
+  .section-fall-leaf-8 { left: 93%; width: 20px; animation: sectionLeafFall 16s linear -1.6s infinite; }
+  .section-fall-leaf-9 { left: 34%; width: 19px; animation: sectionLeafFall 15s linear -12.4s infinite; }
+}
+
+@keyframes sectionLeafFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(-18deg) scale(0.85);
+  }
+  10% {
+    opacity: 0.65;
+  }
+  35% {
+    transform: translate3d(26px, 40vh, 0) rotate(24deg) scale(0.95);
+  }
+  70% {
+    transform: translate3d(-20px, 82vh, 0) rotate(56deg) scale(0.92);
+  }
+  92% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(12px, 118vh, 0) rotate(88deg) scale(0.86);
   }
 }
 

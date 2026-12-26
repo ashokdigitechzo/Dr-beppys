@@ -3,7 +3,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Droplet, Leaf, Sparkles } from "lucide-react";
+import { SectionLeafBackdrop } from "@/components/motion/SectionLeafBackdrop";
 
 const COMB_FRAMES = [
   "/images/drbeepys/ritual-comb-1.jpg",
@@ -14,32 +15,19 @@ const COMB_FRAMES = [
 
 const BENEFITS = [
   {
-    title: "Pure Neem Wood Craft",
-    shortLines: "Rounded, snag-free neem teeth gentle on every strand.",
-    lines:
-      "Carved from genuine neem wood with rounded, snag-free teeth. Gentle on every strand without harsh plastic edges.",
-    threshold: 0.04,
+    title: "Exquisite Bamboo",
+    icon: Leaf,
+    threshold: 0.08,
   },
   {
-    title: "Smooth Top-to-Tip Detangling",
-    shortLines: "Glides from crown to ends with less tugging.",
-    lines:
-      "Glides effortlessly from crown to ends to separate everyday tangles. Helps keep hair neat with less tugging and pulling.",
-    threshold: 0.28,
+    title: "Deep Combing",
+    icon: Sparkles,
+    threshold: 0.36,
   },
   {
-    title: "Coconut Oil & Scalp Friendly",
-    shortLines: "Distributes daily hair oils evenly with a calm feel.",
-    lines:
-      "Natural wooden teeth pair comfortably with daily oiling rituals. Distributes oils evenly while offering a calming combing feel.",
-    threshold: 0.54,
-  },
-  {
-    title: "Timeless Daily Eco Essential",
-    shortLines: "Handcrafted, durable wooden care for everyday use.",
-    lines:
-      "Handcrafted, durable, and naturally finished for everyday routines. A mindful wooden essential built for long-lasting care.",
-    threshold: 0.78,
+    title: "Coconut Oil Friendly",
+    icon: Droplet,
+    threshold: 0.66,
   },
 ];
 
@@ -188,19 +176,20 @@ export const NeemCombRitualSection: React.FC = () => {
 
       <div
         ref={stickyRef}
-        className="sticky top-[84px] sm:top-[94px] lg:top-[98px] h-[calc(100dvh-84px)] sm:h-[calc(100dvh-94px)] lg:h-[calc(100vh-98px)] lg:min-h-[560px] lg:max-h-[820px] w-full flex flex-col lg:flex-row lg:items-center overflow-hidden"
+        className="sticky top-[84px] sm:top-[94px] lg:top-[98px] z-[5] h-[calc(100dvh-84px)] sm:h-[calc(100dvh-94px)] lg:h-[calc(100vh-98px)] lg:min-h-[560px] lg:max-h-[820px] w-full flex flex-col lg:flex-row lg:items-center overflow-hidden"
       >
+        <SectionLeafBackdrop side="right" />
         {/* Mobile-Only Centered Section Header */}
         <div className="lg:hidden w-full text-center px-4 pt-2.5 pb-1.5 flex flex-col items-center shrink-0">
           <div className="inline-flex items-center gap-2 mb-0.5">
-            <span className="w-6 h-[1.5px] bg-[#B81D24]" aria-hidden="true" />
-            <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#B81D24]">
-              PURE NEEM RITUAL
+            <span className="w-6 h-[1.5px] bg-[#9A742B]" aria-hidden="true" />
+            <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#9A742B]">
+              SIGNATURE CRAFTSMANSHIP
             </span>
-            <span className="w-6 h-[1.5px] bg-[#B81D24]" aria-hidden="true" />
+            <span className="w-6 h-[1.5px] bg-[#9A742B]" aria-hidden="true" />
           </div>
-          <h2 className="font-featured-serif text-[26px] sm:text-4xl font-extrabold text-[#B81D24] tracking-[-0.02em] leading-[1.08]">
-            Neem Wood Comb
+          <h2 className="font-featured-serif text-[26px] sm:text-4xl font-bold text-[#164A18] tracking-[-0.02em] leading-[1.08]">
+            NEEM WOOD COMB
           </h2>
         </div>
 
@@ -268,18 +257,18 @@ export const NeemCombRitualSection: React.FC = () => {
                   <defs>
                     <linearGradient id="comb-liquid-back-grad" x1="0%" y1="50%" x2="100%" y2="50%">
                       <stop offset="0%" stopColor="#1B5E20" stopOpacity="0" />
-                      <stop offset="35%" stopColor="#2E7D32" stopOpacity="0.52" />
-                      <stop offset="65%" stopColor="#43A047" stopOpacity="0.48" />
+                      <stop offset="28%" stopColor="#256D29" stopOpacity="0.62" />
+                      <stop offset="65%" stopColor="#4CAF50" stopOpacity="0.56" />
                       <stop offset="100%" stopColor="#1B5E20" stopOpacity="0" />
                     </linearGradient>
                   </defs>
-                  {/* Tapered fluid arcs passing behind comb */}
+                  {/* Smooth organic fluid ribbons passing behind comb */}
                   <path
-                    d="M32,272 C78,242 152,232 206,204 C156,220 82,230 32,272 Z"
+                    d="M26,282 C72,248 148,244 212,202 C164,218 82,222 26,282 Z"
                     fill="url(#comb-liquid-back-grad)"
                   />
                   <path
-                    d="M34,154 C80,126 154,116 204,88 C156,104 82,114 34,154 Z"
+                    d="M28,162 C76,128 152,126 210,84 C162,102 80,106 28,162 Z"
                     fill="url(#comb-liquid-back-grad)"
                   />
                 </svg>
@@ -295,67 +284,79 @@ export const NeemCombRitualSection: React.FC = () => {
                   />
                 </div>
 
-                {/* FRONT layer (z-[20]) of the thin glossy green liquid flowing IN FRONT of the comb */}
+                {/* FRONT layer (z-[20]) of the glossy green liquid essence flowing IN FRONT of the comb */}
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 240 360"
-                  className="pointer-events-none absolute inset-0 w-full h-full overflow-visible z-[20] comb-liquid-front drop-shadow-[0_0_8px_rgba(76,175,80,0.4)]"
+                  className="pointer-events-none absolute inset-0 w-full h-full overflow-visible z-[20] comb-liquid-front drop-shadow-[0_4px_12px_rgba(46,125,50,0.42)]"
                 >
                   <defs>
                     <linearGradient id="comb-liquid-front-grad" x1="100%" y1="50%" x2="0%" y2="50%">
-                      <stop offset="0%" stopColor="#2E7D32" stopOpacity="0" />
-                      <stop offset="28%" stopColor="#43A047" stopOpacity="0.82" />
-                      <stop offset="52%" stopColor="#81C784" stopOpacity="0.9" />
-                      <stop offset="78%" stopColor="#388E3C" stopOpacity="0.72" />
+                      <stop offset="0%" stopColor="#1B5E20" stopOpacity="0" />
+                      <stop offset="22%" stopColor="#2E7D32" stopOpacity="0.86" />
+                      <stop offset="50%" stopColor="#66BB6A" stopOpacity="0.92" />
+                      <stop offset="76%" stopColor="#43A047" stopOpacity="0.8" />
                       <stop offset="100%" stopColor="#1B5E20" stopOpacity="0" />
                     </linearGradient>
                     <linearGradient id="comb-liquid-sheen" x1="100%" y1="50%" x2="0%" y2="50%">
-                      <stop offset="0%" stopColor="#E8F5E9" stopOpacity="0" />
-                      <stop offset="50%" stopColor="#E8F5E9" stopOpacity="0.75" />
-                      <stop offset="100%" stopColor="#E8F5E9" stopOpacity="0" />
+                      <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0" />
+                      <stop offset="48%" stopColor="#E8F5E9" stopOpacity="0.88" />
+                      <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
                     </linearGradient>
+                    <radialGradient id="comb-droplet-grad" cx="35%" cy="30%" r="65%">
+                      <stop offset="0%" stopColor="#E8F5E9" />
+                      <stop offset="45%" stopColor="#66BB6A" />
+                      <stop offset="100%" stopColor="#1B5E20" />
+                    </radialGradient>
                   </defs>
-                  {/* Tapered liquid ribbon 1 (lower) + thin specular crest */}
+
+                  {/* Organic liquid stream 1 (lower) + specular highlight */}
                   <path
-                    d="M206,320 C168,298 86,294 32,272 C84,306 164,310 206,320 Z"
+                    d="M214,324 C174,306 94,306 26,282 C76,320 158,320 214,324 Z"
                     fill="url(#comb-liquid-front-grad)"
                   />
                   <path
-                    d="M192,314 C150,300 92,296 46,279"
+                    d="M198,318 C152,308 92,308 42,289"
                     fill="none"
                     stroke="url(#comb-liquid-sheen)"
-                    strokeWidth="1.2"
+                    strokeWidth="2"
                     strokeLinecap="round"
                   />
 
-                  {/* Tapered liquid ribbon 2 (middle) + thin specular crest */}
+                  {/* Organic liquid stream 2 (middle) + specular highlight */}
                   <path
-                    d="M206,204 C166,182 86,178 34,154 C84,190 162,194 206,204 Z"
+                    d="M212,202 C168,184 92,186 28,162 C78,200 158,198 212,202 Z"
                     fill="url(#comb-liquid-front-grad)"
                   />
                   <path
-                    d="M190,198 C148,184 92,180 48,161"
+                    d="M196,196 C150,186 94,188 44,169"
                     fill="none"
                     stroke="url(#comb-liquid-sheen)"
-                    strokeWidth="1.2"
+                    strokeWidth="2"
                     strokeLinecap="round"
                   />
 
-                  {/* Tapered liquid ribbon 3 (upper) + thin specular crest */}
+                  {/* Organic liquid stream 3 (upper) + specular highlight */}
                   <path
-                    d="M204,88 C168,66 96,60 44,36 C92,72 162,78 204,88 Z"
+                    d="M210,84 C170,64 102,62 42,34 C88,76 156,78 210,84 Z"
                     fill="url(#comb-liquid-front-grad)"
                   />
                   <path
-                    d="M188,82 C150,68 100,62 56,43"
+                    d="M194,78 C152,66 104,64 56,42"
                     fill="none"
                     stroke="url(#comb-liquid-sheen)"
-                    strokeWidth="1.1"
+                    strokeWidth="1.8"
                     strokeLinecap="round"
                   />
+
+                  {/* Glossy liquid droplets along the swirling stream */}
+                  <circle cx="52" cy="272" r="3.4" fill="url(#comb-droplet-grad)" opacity="0.9" />
+                  <circle cx="188" cy="222" r="2.6" fill="url(#comb-droplet-grad)" opacity="0.85" />
+                  <circle cx="48" cy="148" r="3" fill="url(#comb-droplet-grad)" opacity="0.88" />
+                  <circle cx="184" cy="102" r="2.8" fill="url(#comb-droplet-grad)" opacity="0.85" />
                 </svg>
 
-                {/* Orbiting & rising realistic 3-leaf joined neem sprigs passing IN FRONT (z-25) and BEHIND (z-5) the comb */}
+                {/* Orbiting & rising real photographic leaf elements passing IN FRONT (z-25) and BEHIND (z-5) the comb */}
                 {!reducedMotion && (
                   <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-visible">
                     {[0, 1, 2, 3, 4].map((idx) => (
@@ -363,49 +364,17 @@ export const NeemCombRitualSection: React.FC = () => {
                         key={idx}
                         className={`comb-orbit-leaf comb-orbit-leaf-${idx}`}
                       >
-                        <svg viewBox="0 0 50 54" width="40" height="44" className="drop-shadow-[0_3px_6px_rgba(14,59,22,0.34)]">
-                          {/* Branchlet stem */}
-                          <path
-                            d="M25 22 Q24.5 36 25 51"
-                            fill="none"
-                            stroke="#124219"
-                            strokeWidth="1.5"
-                            strokeLinecap="round"
-                          />
-                          {/* Center-top serrated neem leaflet */}
-                          <path
-                            d="M25 2 C27.2 6.5, 29.5 10, 29.2 13.5 L28 14.2 L29.6 17.5 L28.2 18.2 L29.2 21.8 L27.2 22.5 C26.2 24.8, 25.5 26, 25 26.8 C24.4 25.8, 23.6 24.5, 22.8 22.2 L21 21.5 L22 18 L20.5 17.3 L22.2 13.8 L21 13.2 C21.5 9.6, 23.2 6, 25 2 Z"
-                            fill={idx % 2 === 0 ? "url(#ritual-leaf-grad-a)" : "url(#ritual-leaf-grad-b)"}
-                            stroke="#0A2A10"
-                            strokeWidth="0.55"
-                            strokeLinejoin="round"
-                          />
-                          {/* Left joined serrated neem leaflet */}
-                          <path
-                            d="M4 17 C8.5 16.2, 13.5 17.2, 17 19.2 L16.2 20.5 L20.2 22.2 L19.2 23.5 L23.8 27.5 C20.5 29, 16.5 29.2, 13 27.6 L13.8 26.3 L9.6 24.5 L10.5 23.2 L6.6 20.6 L7.5 19.5 Z"
-                            fill={idx % 2 === 0 ? "url(#ritual-leaf-grad-b)" : "url(#ritual-leaf-grad-a)"}
-                            stroke="#0A2A10"
-                            strokeWidth="0.55"
-                            strokeLinejoin="round"
-                          />
-                          {/* Right joined serrated neem leaflet */}
-                          <path
-                            d="M46 16 C41.5 15.5, 36.5 16.8, 33 19 L33.8 20.2 L29.8 22.2 L30.8 23.4 L26 27.5 C29.5 29, 33.5 29, 37 27.4 L36.2 26 L40.2 24.2 L39.2 22.8 L43.2 20 L42.2 18.8 Z"
-                            fill="url(#ritual-leaf-grad-a)"
-                            stroke="#0A2A10"
-                            strokeWidth="0.55"
-                            strokeLinejoin="round"
-                          />
-                          {/* Realistic midribs & lateral veins */}
-                          <path
-                            d="M25 3.8 V26 M6.2 18.4 Q15 22.8 23.6 27.3 M43.8 17.5 Q35 22.4 26.2 27.3"
-                            stroke="#B9E3B2"
-                            strokeWidth="0.7"
-                            strokeLinecap="round"
-                            fill="none"
-                            opacity="0.78"
-                          />
-                        </svg>
+                        <Image
+                          src={
+                            idx % 2 === 0
+                              ? "/images/drbeepys/hero-leaves-cluster.png"
+                              : "/images/drbeepys/hero-leaf-single.png"
+                          }
+                          alt=""
+                          width={idx % 2 === 0 ? 38 : 28}
+                          height={idx % 2 === 0 ? 32 : 24}
+                          className="h-auto drop-shadow-[0_4px_8px_rgba(14,59,22,0.34)]"
+                        />
                       </span>
                     ))}
                   </div>
@@ -413,37 +382,40 @@ export const NeemCombRitualSection: React.FC = () => {
               </div>
             </div>
 
-            {/* Middle-Left Column: Red Serif Title (desktop) + Scroll-Revealing Benefits */}
-            <div className="w-full lg:w-[37%] flex flex-col justify-center order-1 lg:order-2">
-              <div className="hidden lg:inline-flex items-center gap-2.5 mb-2.5">
-                <span className="w-7 h-[1.5px] bg-[#B81D24]" aria-hidden="true" />
-                <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#B81D24]">
-                  PURE NEEM RITUAL
+            {/* Middle-Left Column: Signature Craftsmanship Content + 3 Feature Badges + CTA */}
+            <div className="w-full lg:w-[37%] flex flex-col justify-center items-center text-center lg:items-start lg:text-left order-1 lg:order-2">
+              <div className="hidden lg:inline-flex items-center gap-2.5 mb-2">
+                <span className="w-7 h-[1.5px] bg-[#9A742B]" aria-hidden="true" />
+                <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#9A742B]">
+                  SIGNATURE CRAFTSMANSHIP
                 </span>
               </div>
 
-              <h2 className="hidden lg:block font-featured-serif text-4xl sm:text-5xl lg:text-[46px] xl:text-[50px] font-extrabold text-[#B81D24] tracking-[-0.02em] leading-[1.08] mb-2.5">
-                Neem Wood Comb
+              <h2 className="hidden lg:block font-featured-serif text-4xl sm:text-5xl lg:text-[42px] xl:text-[46px] font-bold text-[#164A18] tracking-[-0.02em] leading-[1.08] mb-2">
+                NEEM WOOD COMB
               </h2>
 
-              <p className="hidden lg:block text-sm sm:text-base font-semibold text-[#1E1916] mb-5 max-w-md">
-                Gentle, natural combing from crown to tip — crafted for calm everyday hair care.
+              <p className="font-featured-sans font-bold text-sm sm:text-lg text-[#1E1916] mb-1.5 sm:mb-2">
+                Nature&apos;s Care for Your Hair
               </p>
 
-              {/* Progressive 2-line Benefits with text-anchored real neem leaf shedding */}
-              <div className="space-y-1.5 lg:space-y-3.5 mb-2.5 lg:mb-6">
+              <p className="text-xs sm:text-[15px] text-[#3D352E] leading-relaxed mb-4 sm:mb-6 max-w-md">
+                Made of Pure Neem wood. Preferred for both detangling and normal comb use.
+              </p>
+
+              {/* 3 Feature Badges with scroll-triggered reveal & leaf shedding */}
+              <div className="grid grid-cols-3 gap-3 sm:gap-5 w-full max-w-md mb-4 sm:mb-7">
                 {BENEFITS.map((benefit, idx) => {
                   const isShown = Boolean(revealedMask & (1 << idx));
+                  const Icon = benefit.icon;
                   return (
                     <div
                       key={benefit.title}
-                      className={`relative rounded-xl bg-white/95 border shadow-[0_4px_14px_rgba(30,25,22,0.06)] px-3 py-1.5 text-center lg:rounded-none lg:bg-transparent lg:shadow-none lg:border-0 lg:border-l-2 lg:p-0 lg:pl-4 lg:text-left transition-all duration-500 ease-out ${
-                        isShown
-                          ? "opacity-100 translate-y-0 border-[#B81D24]/35 lg:border-[#B81D24]"
-                          : "opacity-15 translate-y-3 border-[#E8E1D3] lg:border-[#D8CEBA]"
+                      className={`relative flex flex-col items-center text-center gap-1.5 sm:gap-2 transition-all duration-500 ease-out ${
+                        isShown ? "opacity-100 translate-y-0" : "opacity-20 translate-y-2"
                       }`}
                     >
-                      {/* Leaf shedding layer anchored directly to this benefit text */}
+                      {/* Leaf shedding layer anchored directly to this feature item */}
                       <div
                         ref={(node) => {
                           leafLayerRefs.current[idx] = node;
@@ -452,15 +424,47 @@ export const NeemCombRitualSection: React.FC = () => {
                         className="pointer-events-none absolute inset-0 overflow-visible z-20"
                       />
 
-                      <h3 className="font-featured-serif text-[13.5px] sm:text-base lg:text-lg font-bold text-[#1E1916] leading-snug">
+                      <span className="relative w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center shrink-0">
+                        {/* Outer layer: dashed green circle rotating clockwise */}
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 40 40"
+                          className="absolute inset-0 w-full h-full trust-ring-dashed"
+                        >
+                          <circle
+                            cx="20"
+                            cy="20"
+                            r="18"
+                            fill="none"
+                            stroke="#2E7D32"
+                            strokeWidth="1.5"
+                            strokeDasharray="5 4"
+                            strokeLinecap="round"
+                            opacity="0.85"
+                          />
+                        </svg>
+                        {/* Inner layer: complete solid green circle rotating counter-clockwise */}
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 40 40"
+                          className="absolute inset-0 w-full h-full trust-ring-solid"
+                        >
+                          <circle
+                            cx="20"
+                            cy="20"
+                            r="14"
+                            fill="#E6F1D5"
+                            stroke="#1C4A19"
+                            strokeWidth="1.4"
+                            opacity="0.92"
+                          />
+                          <circle cx="20" cy="6" r="1.8" fill="#43A047" />
+                        </svg>
+                        <Icon className="relative z-10 w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#1C4A19]" aria-hidden="true" />
+                      </span>
+                      <span className="text-[11px] sm:text-[13px] font-semibold text-[#1E1916] leading-snug">
                         {benefit.title}
-                      </h3>
-                      <p className="lg:hidden text-[11px] text-[#3D352E] leading-tight mt-0.5">
-                        {benefit.shortLines}
-                      </p>
-                      <p className="hidden lg:block text-[13.5px] text-[#3D352E] leading-relaxed mt-0.5 line-clamp-2 max-w-md">
-                        {benefit.lines}
-                      </p>
+                      </span>
                     </div>
                   );
                 })}
@@ -471,7 +475,7 @@ export const NeemCombRitualSection: React.FC = () => {
                   href="/product/dual-tooth-comb"
                   className="btn-shine inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#B81D24] hover:bg-[#96141A] active:scale-[0.98] text-white text-xs sm:text-sm font-semibold shadow-[0_6px_18px_rgba(184,29,36,0.28)] transition-[transform,background-color] duration-fast ease-standard group"
                 >
-                  <span>Explore Neem Wood Comb</span>
+                  <span>Shop Neem Wood Comb</span>
                   <ArrowRight
                     className="w-4 h-4 transition-transform duration-fast ease-standard [@media(hover:hover)]:group-hover:translate-x-1"
                     aria-hidden="true"

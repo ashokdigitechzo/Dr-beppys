@@ -19,6 +19,7 @@ import type { SpotlightProductData } from "@/lib/spotlight-store";
 import { useCart } from "@/context/CartContext";
 import { m } from "motion/react";
 import { DURATION, EASE, staggerDelay } from "@/lib/motion";
+import { SectionLeafBackdrop } from "@/components/motion/SectionLeafBackdrop";
 
 interface SignatureProductSectionProps {
   initialData?: SpotlightProductData;
@@ -95,7 +96,8 @@ export const SignatureProductSection: React.FC<SignatureProductSectionProps> = (
 
   return (
     <section className="relative w-full overflow-hidden border-b border-[#E8E1D3] bg-gradient-to-br from-[#FDF8EC] via-[#FAF1DA] to-[#F4E4C1] font-featured-sans">
-      <div className="max-w-[1440px] mx-auto relative flex flex-col lg:flex-row items-stretch">
+      <SectionLeafBackdrop side="left" />
+      <div className="max-w-[1440px] mx-auto relative z-10 flex flex-col lg:flex-row items-stretch">
         {/* Left Side: Full-Bleed Product Photo with Curved Green Seam & Bottom-Left Badge */}
         <div className="relative w-full lg:w-[52%] min-h-[280px] sm:min-h-[360px] lg:min-h-[430px] overflow-hidden bg-[#EAE2D3] group">
           <Image
@@ -168,17 +170,17 @@ export const SignatureProductSection: React.FC<SignatureProductSectionProps> = (
             <path d="M112 118 C82 94 64 68 62 34 C90 54 108 82 112 118 Z" fill="#7DB542" />
           </svg>
 
-          <div className="relative z-10 max-w-lg">
+          <div className="relative z-10 max-w-lg mx-auto lg:mx-0 flex flex-col items-center text-center lg:items-start lg:text-left">
             {/* Eyebrow */}
-            <div className="inline-flex items-center gap-2.5 mb-2">
-              <span className="w-6 h-[1.5px] bg-[#B81D24]" aria-hidden="true" />
-              <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#B81D24]">
+            <div className="inline-flex items-center justify-center lg:justify-start gap-2.5 mb-2">
+              <span className="w-6 h-[1.5px] bg-[#9A742B]" aria-hidden="true" />
+              <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#9A742B]">
                 {data.badge || "FEATURED PRODUCT"}
               </span>
             </div>
 
             {/* Serif Display Title */}
-            <h2 className="font-featured-serif text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#1E1916] tracking-[-0.02em] leading-[1.12] mb-1.5">
+            <h2 className="font-featured-serif text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#164A18] tracking-[-0.02em] leading-[1.12] mb-1.5">
               {data.title}
             </h2>
 
@@ -226,7 +228,7 @@ export const SignatureProductSection: React.FC<SignatureProductSectionProps> = (
             {canPurchase && variants.length > 0 ? (
               <div className="space-y-3 max-w-md">
                 {variants.length > 1 && (
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap justify-center lg:justify-start gap-2">
                     {variants.map((v, i) => {
                       const isSelected = selectedIndex === i;
                       return (
@@ -235,7 +237,7 @@ export const SignatureProductSection: React.FC<SignatureProductSectionProps> = (
                           type="button"
                           onClick={() => setSelectedIndex(i)}
                           aria-pressed={isSelected}
-                          className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                          className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer tabular-nums ${
                             isSelected
                               ? "border-[#B81D24] bg-[#B81D24] text-white"
                               : "border-[#D8CEBA] bg-white text-[#1E1916] hover:border-[#B81D24]"
@@ -248,7 +250,7 @@ export const SignatureProductSection: React.FC<SignatureProductSectionProps> = (
                   </div>
                 )}
 
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
                   <div className="flex items-center justify-between border border-[#D8CEBA] rounded-full bg-white px-1 h-11 w-[112px] shrink-0">
                     <button
                       type="button"
@@ -258,7 +260,7 @@ export const SignatureProductSection: React.FC<SignatureProductSectionProps> = (
                     >
                       &minus;
                     </button>
-                    <span aria-live="polite" className="font-bold text-[#1E1916] text-sm">
+                    <span aria-live="polite" className="font-bold text-[#1E1916] text-sm tabular-nums">
                       {quantity}
                     </span>
                     <button
@@ -279,7 +281,7 @@ export const SignatureProductSection: React.FC<SignatureProductSectionProps> = (
                     className="btn-shine inline-flex items-center justify-center gap-2 rounded-full bg-[#B81D24] hover:bg-[#96141A] active:scale-[0.98] text-white font-semibold text-sm px-6 h-11 shadow-md transition-[transform,background-color] duration-fast ease-standard cursor-pointer"
                   >
                     <ShoppingCart className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <span>
+                    <span className="tabular-nums">
                       {isAdding
                         ? "Adding..."
                         : `Shop ${formattedCtaTitle} · ₹${selectedVariant?.price}`}

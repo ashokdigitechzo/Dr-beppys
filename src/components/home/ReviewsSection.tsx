@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { ReviewItem } from "@/lib/reviews-store";
+import { SectionLeafBackdrop } from "@/components/motion/SectionLeafBackdrop";
 
 interface ReviewsSectionProps {
   initialReviews?: ReviewItem[];
@@ -126,15 +127,20 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ initialReviews =
 
   return (
     <section className="w-full bg-[#FAF8F4] py-14 sm:py-20 border-t border-[#E8E1D3] overflow-hidden relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-          <p className="text-xs font-bold tracking-[0.2em] text-[#9E7B1B] uppercase mb-2">
-            Customer Feedback
-          </p>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1E1916] tracking-tight">
+      <SectionLeafBackdrop side="right" />
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 flex flex-col items-center">
+          <div className="inline-flex items-center gap-3 mb-1.5">
+            <span className="w-8 sm:w-10 h-[1.5px] bg-[#9A742B]" aria-hidden="true" />
+            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#9A742B]">
+              CUSTOMER FEEDBACK
+            </span>
+            <span className="w-8 sm:w-10 h-[1.5px] bg-[#9A742B]" aria-hidden="true" />
+          </div>
+          <h2 className="font-featured-serif text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#164A18] tracking-[-0.02em] leading-tight">
             Customer Reviews
           </h2>
-          <p className="text-[#66584E] text-xs sm:text-sm mt-2">
+          <p className="font-featured-sans text-[#3B332A] text-sm sm:text-[15px] mt-1.5">
             Only genuine, admin-moderated customer feedback appears here.
           </p>
         </div>

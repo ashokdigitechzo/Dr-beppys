@@ -192,8 +192,8 @@ export function CombosSection() {
                     </Link>
 
                     {/* Card Body */}
-                    <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
-                      <div className="space-y-3">
+                    <div className="p-5 flex-1 flex flex-col justify-between items-center text-center space-y-4">
+                      <div className="space-y-3 w-full">
                         <Link href={`/product/${combo.slug}`} className="block group/title">
                           <h3 className="font-serif text-base sm:text-lg font-bold text-[#1E1916] group-hover/title:text-[#B81D24] transition-colors line-clamp-2 leading-snug">
                             {combo.title}
@@ -218,20 +218,20 @@ export function CombosSection() {
                       </div>
 
                       {/* Price & Add to Cart Button */}
-                      <div className="pt-3 border-t border-stone-100 space-y-3">
-                        <div className="flex items-baseline justify-between">
+                      <div className="pt-3 border-t border-stone-100 w-full space-y-3">
+                        <div className="flex items-baseline justify-center gap-2.5">
                           <div className="flex items-baseline gap-2">
                             <span className="font-sans tabular-nums text-xl font-bold text-[#B81D24]">
                               ₹{combo.price}
                             </span>
                             {combo.mrp > combo.price && (
-                              <span className="text-xs text-stone-400 line-through">
+                              <span className="text-xs text-stone-400 line-through tabular-nums">
                                 ₹{combo.mrp}
                               </span>
                             )}
                           </div>
                           {savings > 0 && (
-                            <span className="text-xs font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">
+                            <span className="text-xs font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200 tabular-nums">
                               {Math.round(((combo.mrp - combo.price) / combo.mrp) * 100)}% OFF
                             </span>
                           )}
