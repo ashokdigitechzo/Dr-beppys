@@ -16,6 +16,7 @@ import {
   Eye,
   Pause,
   Play,
+  ArrowRight,
 } from "lucide-react";
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { Product, Category } from "@/types";
@@ -897,23 +898,80 @@ export const ShopClient: React.FC<{
             })}
           </div>
 
-          {/* Soft scrim for text contrast while keeping the hero photo vibrant */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1E1916]/60 via-[#1E1916]/25 to-[#1E1916]/15 z-[5] pointer-events-none" />
+          {/* Smooth light-cream gradient from left edge fading out cleanly before the right-side products */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 w-full lg:w-[58%] z-[5] bg-gradient-to-b from-[#FAF6DF]/85 via-[#FAF6DF]/75 to-[#FAF6DF]/60 lg:bg-gradient-to-r lg:from-[#FAF6DF]/90 lg:via-[#FAF6DF]/72 lg:via-65% lg:to-transparent"
+          />
 
-          {/* Centered Content Positioned Below the Wooden Board */}
-          <div className="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 flex flex-col items-center text-center space-y-2.5 sm:space-y-3">
-            
-            {/* Headline — Slightly tighter compact line spacing */}
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-[1.12] drop-shadow-xl">
-              <span>Shop Dr Beppy&apos;s</span>
-              <span className="block mt-0.5 sm:mt-1 text-[#fcd34d] drop-shadow-[0_2px_12px_rgba(252,211,77,0.35)]">Daily Eco Essentials</span>
-            </h1>
+          {/* Left-Aligned on Desktop / Centered on Mobile Content */}
+          <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="relative max-w-xl mx-auto lg:mx-0 flex flex-col items-center lg:items-start text-center lg:text-left">
+              {/* Eyebrow: ——— Shop Dr Beppy's ——— + leaf accent */}
+              <div className="relative inline-flex items-center justify-center gap-3 mb-2 drop-shadow-[0_1px_8px_rgba(255,252,235,0.95)]">
+                <span className="w-8 sm:w-10 h-[1.5px] bg-[#1A4E14]" aria-hidden="true" />
+                <span className="text-base sm:text-xl font-bold text-[#14440E] tracking-[0.01em]">
+                  Shop Dr Beppy&apos;s
+                </span>
+                <span className="w-8 sm:w-10 h-[1.5px] bg-[#1A4E14]" aria-hidden="true" />
+                <Image
+                  src="/images/drbeepys/hero-leaves-cluster.png"
+                  alt=""
+                  width={44}
+                  height={36}
+                  aria-hidden="true"
+                  className="hidden sm:block w-10 h-auto -ml-1 -mt-3 pointer-events-none"
+                />
+              </div>
 
-            {/* Subtitle */}
-            <p className="text-base sm:text-lg lg:text-xl text-stone-100 leading-relaxed max-w-xl mx-auto font-normal drop-shadow-lg">
-              Neem wood combs, bamboo crafts and more across all our collections.
-            </p>
+              {/* Main Display Headline */}
+              <h1 className="font-bold tracking-tight leading-[1.06] text-4xl sm:text-5xl lg:text-[56px] mb-2.5">
+                <span className="hero-text-outline text-[#1D5E16]">Daily</span>{" "}
+                <span className="hero-text-outline-lg text-[#7D380C]">Eco Essentials</span>
+              </h1>
 
+              {/* Subtitle + Curved Green Underline */}
+              <div className="inline-flex flex-col items-center lg:items-start mb-5">
+                <p className="text-sm sm:text-base lg:text-[17px] font-bold text-[#143D10] leading-snug drop-shadow-[0_1px_8px_rgba(255,252,235,0.95)]">
+                  Neem wood combs, bamboo crafts and more across all our collections.
+                </p>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 240 14"
+                  className="w-44 sm:w-56 h-3 mt-1"
+                  fill="none"
+                >
+                  <path
+                    d="M4 9 C70 2, 165 2, 236 8"
+                    stroke="#3B8D20"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </div>
+
+              {/* Glossy Shop Now Button with Left Burst Drops */}
+              <div className="inline-flex items-center gap-2.5">
+                <svg aria-hidden="true" viewBox="0 0 26 38" className="w-5 h-7 shrink-0">
+                  <path
+                    d="M21,8 L7,3 M19,19 L3,19 M21,30 L7,35"
+                    fill="none"
+                    stroke="#366E24"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <a
+                  href="#shop-products"
+                  className="btn-shine inline-flex items-center gap-3 rounded-full bg-gradient-to-b from-[#2A721E] via-[#1B5114] to-[#11370C] hover:from-[#236219] hover:to-[#0C2908] active:scale-[0.98] text-white font-bold text-sm sm:text-base pl-6 pr-2 py-2 border-2 border-[#D9B64E] shadow-[0_10px_24px_rgba(25,71,21,0.34)] transition-[transform,background-color] duration-fast group"
+                >
+                  <span>Shop Now</span>
+                  <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white text-[#194715] flex items-center justify-center transition-transform duration-fast group-hover:translate-x-0.5">
+                    <ArrowRight className="w-4 h-4 stroke-[2.6]" aria-hidden="true" />
+                  </span>
+                </a>
+              </div>
+            </div>
           </div>
 
           {/* Autoplay control (hidden when autoplay is off for reduced motion) */}
@@ -934,7 +992,7 @@ export const ShopClient: React.FC<{
       {/* ════════════════════════════════════════
           MAIN CONTENT: SIDEBAR + PRODUCTS
          ════════════════════════════════════════ */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div id="shop-products" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
         {/* Breadcrumb */}
         <nav className="text-xs text-stone-400 flex items-center gap-1.5 mb-6">
           <Link href="/" className="hover:text-[#B81D24] transition-colors">Home</Link>
