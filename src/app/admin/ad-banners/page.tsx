@@ -170,10 +170,9 @@ export default function AdminAdBannersPage() {
             </div>
             <h1 className="text-2xl font-bold text-[#1E1916]">Ad Banner Manager</h1>
             <p className="text-sm text-[#66584E] mt-1">
-              Exact display size: <strong>Desktop 1440 × 290 px</strong> (recommended upload:{" "}
-              <strong>1600 × 290 px</strong>) · <strong>Mobile 390 × 115 px</strong> (recommended
-              upload: <strong>780 × 230 px</strong>). Multiple active banners slide right-to-left
-              every <strong>3 seconds</strong>. Expired schedules auto-switch OFF automatically.
+              Recommended banner size: <strong>1460 × 290 px</strong> (scales proportionally on both
+              desktop and mobile). Multiple active banners slide right-to-left every{" "}
+              <strong>3 seconds</strong>. Expired schedules auto-switch OFF automatically.
             </p>
           </div>
 
@@ -302,7 +301,7 @@ export default function AdminAdBannersPage() {
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs font-semibold text-[#1E1916]">
                         Live Storefront Preview (
-                        {previewMode === "desktop" ? "Desktop 1440 × 290 px" : "Mobile 390 × 115 px"})
+                        {previewMode === "desktop" ? "Desktop 1460 × 290 px" : "Mobile 1460 × 290 ratio"})
                       </span>
                       <div className="inline-flex rounded-lg border border-[#E8E1D3] bg-[#FAF8F4] p-0.5">
                         <button
@@ -314,7 +313,7 @@ export default function AdminAdBannersPage() {
                               : "text-[#66584E] hover:text-[#1E1916]"
                           }`}
                         >
-                          Desktop (1440×290)
+                          Desktop (1460×290)
                         </button>
                         <button
                           type="button"
@@ -325,17 +324,17 @@ export default function AdminAdBannersPage() {
                               : "text-[#66584E] hover:text-[#1E1916]"
                           }`}
                         >
-                          Mobile (390×115)
+                          Mobile (390px)
                         </button>
                       </div>
                     </div>
 
                     <div className="w-full flex justify-center bg-[#FAF8F4] border border-[#E8E1D3] rounded-xl p-2">
                       <div
-                        className={`relative overflow-hidden bg-[#FAF6EE] border border-[#E8E1D3] ${
+                        className={`relative overflow-hidden bg-[#FAF6EE] border border-[#E8E1D3] aspect-[1460/290] ${
                           previewMode === "desktop"
-                            ? "w-full max-w-[1440px] aspect-[1440/290]"
-                            : "w-[390px] max-w-full h-[115px]"
+                            ? "w-full max-w-[1460px]"
+                            : "w-[390px] max-w-full"
                         }`}
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -470,7 +469,7 @@ export default function AdminAdBannersPage() {
 
                     <div>
                       <label className="block text-xs font-semibold text-[#1E1916] mb-1">
-                        Desktop Banner Image (1600 × 290 px · shows at 290px height)
+                        Desktop Banner Image (Recommended: 1460 × 290 px)
                       </label>
                       <div className="flex gap-2">
                         <input
@@ -502,7 +501,7 @@ export default function AdminAdBannersPage() {
 
                     <div>
                       <label className="block text-xs font-semibold text-[#1E1916] mb-1">
-                        Mobile Banner Image (Optional · 780 × 230 px · shows at 115px height)
+                        Mobile Banner Image (Optional · 1460 × 290 px)
                       </label>
                       <div className="flex gap-2">
                         <input

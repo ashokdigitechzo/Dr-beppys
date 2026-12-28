@@ -42,7 +42,7 @@ export const AdBannerSlot: React.FC<AdBannerSlotProps> = ({ banners }) => {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className="relative max-w-[1440px] mx-auto w-full h-[115px] sm:h-[200px] lg:h-[260px] xl:h-[290px] overflow-hidden bg-[#FAF6EE]">
+      <div className="relative max-w-[1460px] mx-auto w-full aspect-[1460/290] overflow-hidden bg-[#FAF6EE]">
           {banners.map((banner, idx) => {
             const isCurrent = idx === safeCurrent;
             const isPrev = prev !== null && idx === prev && idx !== safeCurrent;
@@ -117,26 +117,6 @@ export const AdBannerSlot: React.FC<AdBannerSlotProps> = ({ banners }) => {
               </div>
             );
           })}
-
-          {count > 1 && (
-            <div className="absolute bottom-2 sm:bottom-3 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 rounded-full bg-black/35 backdrop-blur-sm px-2.5 py-1">
-              {banners.map((b, idx) => (
-                <button
-                  key={b.id}
-                  type="button"
-                  aria-label={`Show ad banner ${idx + 1}`}
-                  onClick={() => {
-                    if (idx === safeCurrent) return;
-                    setPrev(safeCurrent);
-                    setCurrent(idx);
-                  }}
-                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                    idx === safeCurrent ? "w-5 bg-white" : "w-2 bg-white/55 hover:bg-white/80"
-                  }`}
-                />
-              ))}
-            </div>
-          )}
         </div>
     </section>
   );
