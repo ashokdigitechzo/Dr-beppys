@@ -80,11 +80,11 @@ const config: Config = {
         },
       },
       fontFamily: {
-        serif: ["var(--font-featured-serif)", "Georgia", "Cambria", "serif"],
-        sans: ["var(--font-featured-serif)", "var(--font-tamil)", "Georgia", "Cambria", "serif"],
+        serif: ["var(--font-poppins)", "var(--font-tamil)", "system-ui", "-apple-system", "sans-serif"],
+        sans: ["var(--font-poppins)", "var(--font-tamil)", "system-ui", "-apple-system", "sans-serif"],
         handwriting: ["var(--font-caveat)", "cursive"],
-        "featured-serif": ["var(--font-featured-serif)", "Georgia", "Cambria", "serif"],
-        "featured-sans": ["var(--font-featured-serif)", "var(--font-tamil)", "Georgia", "Cambria", "serif"],
+        "featured-serif": ["var(--font-poppins)", "var(--font-tamil)", "system-ui", "-apple-system", "sans-serif"],
+        "featured-sans": ["var(--font-poppins)", "var(--font-tamil)", "system-ui", "-apple-system", "sans-serif"],
       },
       spacing: {
         "4.5": "1.125rem",

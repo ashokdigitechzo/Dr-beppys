@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Serif_Display, DM_Sans, Caveat, Michroma, Noto_Sans_Tamil, Playfair_Display, Plus_Jakarta_Sans, Fredoka, Sriracha } from "next/font/google";
+import { DM_Serif_Display, DM_Sans, Caveat, Michroma, Noto_Sans_Tamil, Playfair_Display, Plus_Jakarta_Sans, Fredoka, Sriracha, Poppins } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 import { CartDrawer } from "@/components/shop/CartDrawer";
@@ -88,6 +88,13 @@ const heroScript = Sriracha({
   display: "swap",
 });
 
+const poppins = Poppins({
+  weight: ["400", "500", "600", "700", "800"],
+  subsets: ["latin"],
+  variable: "--font-poppins",
+  display: "swap",
+});
+
 // Tagline is pending client confirmation; it is only shown once set in brand tokens.
 const SITE_TITLE = SITE_CONFIG.tagline
   ? `${SITE_CONFIG.name} – ${SITE_CONFIG.tagline}`
@@ -165,7 +172,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${playfair.variable} ${inter.variable} ${caveat.variable} ${michroma.variable} ${notoTamil.variable} ${featuredSerif.variable} ${featuredSans.variable} ${heroDisplay.variable} ${heroScript.variable}`}>
+    <html lang="en" className={`${playfair.variable} ${inter.variable} ${caveat.variable} ${michroma.variable} ${notoTamil.variable} ${featuredSerif.variable} ${featuredSans.variable} ${heroDisplay.variable} ${heroScript.variable} ${poppins.variable}`}>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
         <script

@@ -182,6 +182,7 @@ export const ThailamRitualSection: React.FC = () => {
           {/* Left-Side Portrait Sequence (edge-feathered seamlessly on the right into cream background) */}
           <div className="relative w-full flex-1 min-h-[280px] sm:min-h-[340px] lg:flex-none lg:min-h-0 lg:h-full lg:w-[50%] lg:absolute lg:inset-y-0 lg:left-0 order-1 select-none pointer-events-none lg:[mask-image:linear-gradient(to_left,transparent_0%,black_20%,black_100%)] lg:[-webkit-mask-image:linear-gradient(to_left,transparent_0%,black_20%,black_100%)]">
             {THAILAM_FRAMES.map((src, i) => {
+              const isVisible = i === 0 || i <= activeFrame;
               const isActive = i === activeFrame;
               return (
                 <Image
@@ -196,7 +197,7 @@ export const ThailamRitualSection: React.FC = () => {
                   priority
                   aria-hidden={!isActive}
                   className="object-cover object-top saturate-[0.9] contrast-[0.97] brightness-[0.99] transition-opacity duration-200 ease-out"
-                  style={{ opacity: isActive ? 1 : 0, zIndex: isActive ? 2 : 1 }}
+                  style={{ opacity: isVisible ? 1 : 0, zIndex: i + 1 }}
                   sizes="(min-width: 1024px) 50vw, 100vw"
                 />
               );
