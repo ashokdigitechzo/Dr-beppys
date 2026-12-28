@@ -108,6 +108,18 @@ object {
   height: auto;
 }
 
+video[data-silent-autoplay="true"]::-webkit-media-controls,
+video[data-silent-autoplay="true"]::-webkit-media-controls-enclosure,
+video[data-silent-autoplay="true"]::-webkit-media-controls-panel,
+video[data-silent-autoplay="true"]::-webkit-media-controls-play-button,
+video[data-silent-autoplay="true"]::-webkit-media-controls-start-playback-button,
+video[data-silent-autoplay="true"]::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+  -webkit-appearance: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 h1, h2, h3, h4, h5, h6, p, span, a, label, li {
   overflow-wrap: break-word;
   word-wrap: break-word;

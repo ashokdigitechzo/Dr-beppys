@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { SilentAutoplayVideo } from "@/components/common/SilentAutoplayVideo";
 import { isGifMedia, isVideoMedia, type AdBannerItem } from "@/lib/ad-banners";
 
 interface AdBannerSlotProps {
@@ -19,7 +20,6 @@ export const AdBannerSlot: React.FC<AdBannerSlotProps> = ({ banners }) => {
   const [prev, setPrev] = useState<number | null>(null);
   const [paused, setPaused] = useState(false);
   const [videoPlaysCompleted, setVideoPlaysCompleted] = useState(0);
-  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
 
   const count = banners.length;
   const safeCurrent = count > 0 ? current % count : 0;
@@ -37,23 +37,17 @@ export const AdBannerSlot: React.FC<AdBannerSlotProps> = ({ banners }) => {
     });
   }, [count]);
 
-  // Timer for static images (3s) and GIFs (2 full loops)
+  // Timer for static images (3s), GIFs (2 full loops), and safety fallback if a video cannot autoplay
   useEffect(() => {
-    if (count <= 1 || paused || !activeBanner || activeIsVideo) return;
+    if (count <= 1 || paused || !activeBanner) return;
+    if (activeIsVideo) {
+      const safetyTimer = window.setTimeout(advanceSlide, 20000);
+      return () => window.clearTimeout(safetyTimer);
+    }
     const waitMs = activeIsGif ? (activeBanner.gifDurationMs || 3000) * 2 : 3000;
     const timer = window.setTimeout(advanceSlide, waitMs);
     return () => window.clearTimeout(timer);
   }, [count, paused, activeBanner, activeIsVideo, activeIsGif, safeCurrent, advanceSlide]);
-
-  // Ensure active silent video starts from 0 and plays without prompt
-  useEffect(() => {
-    if (!activeIsVideo) return;
-    const vid = videoRefs.current[safeCurrent];
-    if (!vid) return;
-    vid.muted = true;
-    vid.currentTime = 0;
-    vid.play().catch(() => {});
-  }, [safeCurrent, activeIsVideo]);
 
   if (count === 0) return null;
 
@@ -94,17 +88,12 @@ export const AdBannerSlot: React.FC<AdBannerSlotProps> = ({ banners }) => {
           const content = (
             <div className="relative w-full h-full">
               {bannerIsVideo ? (
-                <video
-                  ref={(el) => {
-                    videoRefs.current[idx] = el;
-                  }}
+                <SilentAutoplayVideo
                   src={banner.image}
-                  autoPlay
-                  muted
-                  playsInline
+                  ariaLabel={banner.title}
                   loop={count === 1}
-                  preload="auto"
-                  aria-label={banner.title}
+                  isActive={isCurrent}
+                  restartOnActive={count > 1}
                   onEnded={(e) => {
                     if (count <= 1 || !isCurrent) return;
                     if (videoPlaysCompleted < 1) {

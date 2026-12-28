@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import { AdminShell } from "@/components/admin/AdminShell";
+import { SilentAutoplayVideo } from "@/components/common/SilentAutoplayVideo";
 import {
   AD_BANNER_PLACEMENTS,
   isGifMedia,
@@ -313,16 +314,14 @@ export default function AdminAdBannersPage() {
                           ? draftBanner.mobileImage
                           : draftBanner.image
                       ) ? (
-                        <video
+                        <SilentAutoplayVideo
                           src={
                             previewMode === "mobile" && draftBanner.mobileImage
                               ? draftBanner.mobileImage
                               : draftBanner.image
                           }
-                          autoPlay
-                          muted
+                          ariaLabel={draftBanner.title || "New Ad Banner Preview"}
                           loop
-                          playsInline
                           className={`w-full h-full ${
                             draftBanner.fitMode === "contain" ? "object-contain" : "object-cover"
                           }`}
@@ -686,16 +685,14 @@ export default function AdminAdBannersPage() {
                             ? banner.mobileImage
                             : banner.image
                         ) ? (
-                          <video
+                          <SilentAutoplayVideo
                             src={
                               previewMode === "mobile" && banner.mobileImage
                                 ? banner.mobileImage
                                 : banner.image
                             }
-                            autoPlay
-                            muted
+                            ariaLabel={banner.title}
                             loop
-                            playsInline
                             className={`w-full h-full ${
                               banner.fitMode === "contain" ? "object-contain" : "object-cover"
                             }`}
