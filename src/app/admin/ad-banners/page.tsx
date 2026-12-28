@@ -4,6 +4,8 @@ import React, { useCallback, useEffect, useState } from "react";
 import { AdminShell } from "@/components/admin/AdminShell";
 import {
   AD_BANNER_PLACEMENTS,
+  isGifMedia,
+  isVideoMedia,
   type AdBannerItem,
   type AdBannerPlacement,
 } from "@/lib/ad-banners";
@@ -18,6 +20,7 @@ import {
   Save,
   Trash2,
   Upload,
+  X,
 } from "lucide-react";
 
 function getStatusBadge(banner: AdBannerItem, nowMs: number) {
@@ -47,6 +50,7 @@ export default function AdminAdBannersPage() {
   const [toast, setToast] = useState<{ type: "ok" | "err"; msg: string } | null>(null);
   const [nowMs, setNowMs] = useState(() => Date.now());
   const [previewMode, setPreviewMode] = useState<"desktop" | "mobile">("desktop");
+  const [draftBanner, setDraftBanner] = useState<AdBannerItem | null>(null);
 
   const showToast = (type: "ok" | "err", msg: string) => {
     setToast({ type, msg });
@@ -107,15 +111,36 @@ export default function AdminAdBannersPage() {
     try {
       const form = new FormData();
       form.append("file", file);
-      const res = await fetch("/api/upload", { method: "POST", body: form });
+      const res = await fetch("/api/admin/ad-banners/upload", { method: "POST", body: form });
       const data = await res.json();
       if (!res.ok || !data.success || !data.url) {
         throw new Error(data.error || "Upload failed.");
       }
-      setBanners((prev) =>
-        prev.map((b) => (b.id === bannerId ? { ...b, [field]: data.url } : b))
-      );
-      showToast("ok", "Image uploaded. Click Save Changes to publish.");
+      if (draftBanner && bannerId === draftBanner.id) {
+        setDraftBanner((prev) => {
+          if (!prev) return prev;
+          const updated: AdBannerItem = { ...prev, [field]: data.url };
+          if (field === "image") {
+            updated.gifDurationMs =
+              typeof data.gifDurationMs === "number" ? data.gifDurationMs : undefined;
+          }
+          return updated;
+        });
+        showToast("ok", "Media uploaded to new banner.");
+      } else {
+        setBanners((prev) =>
+          prev.map((b) => {
+            if (b.id !== bannerId) return b;
+            const updated: AdBannerItem = { ...b, [field]: data.url };
+            if (field === "image") {
+              updated.gifDurationMs =
+                typeof data.gifDurationMs === "number" ? data.gifDurationMs : undefined;
+            }
+            return updated;
+          })
+        );
+        showToast("ok", "Media uploaded. Click Save Changes to publish.");
+      }
     } catch (err) {
       showToast("err", err instanceof Error ? err.message : "Upload failed.");
     } finally {
@@ -123,19 +148,41 @@ export default function AdminAdBannersPage() {
     }
   };
 
-  const addBanner = () => {
-    const id = `ad-${Date.now()}`;
-    const newItem: AdBannerItem = {
-      id,
-      title: `Ad Banner ${banners.length + 1}`,
-      image: "/images/drbeepys/sample-ad-banner.jpg",
+  const openAddBannerModal = () => {
+    setDraftBanner({
+      id: `ad-${Date.now()}`,
+      title: "",
+      image: "",
+      mobileImage: "",
       href: "/shop",
       placement: "below_hero",
       enabled: true,
       startAt: "",
       endAt: "",
+      focusX: 50,
+      focusY: 50,
+      fitMode: "cover",
+    });
+  };
+
+  const confirmAddBanner = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!draftBanner) return;
+    if (!draftBanner.image.trim()) {
+      showToast("err", "Please upload or paste a desktop banner image, GIF, or video.");
+      return;
+    }
+    const finalized: AdBannerItem = {
+      ...draftBanner,
+      title: draftBanner.title.trim() || `Ad Banner ${banners.length + 1}`,
+      image: draftBanner.image.trim(),
+      mobileImage: draftBanner.mobileImage?.trim() || undefined,
+      href: draftBanner.href?.trim() || undefined,
     };
-    setBanners((prev) => [...prev, newItem]);
+    const nextBanners = [...banners, finalized];
+    setBanners(nextBanners);
+    setDraftBanner(null);
+    await persistBanners(nextBanners, "New ad banner added and saved.");
   };
 
   const updateField = <K extends keyof AdBannerItem>(
@@ -170,16 +217,17 @@ export default function AdminAdBannersPage() {
             </div>
             <h1 className="text-2xl font-bold text-[#1E1916]">Ad Banner Manager</h1>
             <p className="text-sm text-[#66584E] mt-1">
-              Recommended banner size: <strong>1460 × 290 px</strong> (scales proportionally on both
-              desktop and mobile). Multiple active banners slide right-to-left every{" "}
-              <strong>3 seconds</strong>. Expired schedules auto-switch OFF automatically.
+              Recommended banner size: <strong>1460 × 290 px</strong> (supports Image, GIF, or silent
+              MP4/WebM video). Multiple active banners slide right-to-left every{" "}
+              <strong>3 seconds</strong> (videos &amp; GIFs play <strong>2×</strong> silently before
+              advancing).
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <button
               type="button"
-              onClick={addBanner}
+              onClick={openAddBannerModal}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#C59B27] bg-white hover:bg-[#FBF7EA] text-[#1E1916] text-sm font-semibold cursor-pointer"
             >
               <Plus className="w-4 h-4" />
@@ -196,6 +244,302 @@ export default function AdminAdBannersPage() {
             </button>
           </div>
         </div>
+
+        {draftBanner && (
+          <div
+            className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="add-ad-banner-title"
+          >
+            <form
+              onSubmit={confirmAddBanner}
+              className="w-full max-w-3xl bg-white rounded-2xl border border-[#E8E1D3] shadow-2xl p-5 sm:p-6 space-y-5 my-auto max-h-[90vh] overflow-y-auto"
+            >
+              <div className="flex items-center justify-between border-b border-[#F2ECE0] pb-3">
+                <div>
+                  <h2 id="add-ad-banner-title" className="text-lg font-bold text-[#1E1916]">
+                    Add New Ad Banner
+                  </h2>
+                  <p className="text-xs text-[#66584E]">
+                    Recommended size: 1460 × 290 px (Image, GIF, or silent MP4/WebM video)
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setDraftBanner(null)}
+                  aria-label="Close modal"
+                  className="p-2 rounded-lg text-[#66584E] hover:bg-[#FAF8F4] cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              {draftBanner.image && (
+                <div className="space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-[#1E1916]">
+                      Live Preview ({previewMode === "desktop" ? "1460 × 290 px" : "Mobile 390px"})
+                    </span>
+                    <div className="inline-flex rounded-lg border border-[#E8E1D3] bg-[#FAF8F4] p-0.5">
+                      <button
+                        type="button"
+                        onClick={() => setPreviewMode("desktop")}
+                        className={`px-3 py-1 rounded-md text-xs font-semibold cursor-pointer ${
+                          previewMode === "desktop" ? "bg-[#1E1916] text-white" : "text-[#66584E]"
+                        }`}
+                      >
+                        Desktop
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setPreviewMode("mobile")}
+                        className={`px-3 py-1 rounded-md text-xs font-semibold cursor-pointer ${
+                          previewMode === "mobile" ? "bg-[#1E1916] text-white" : "text-[#66584E]"
+                        }`}
+                      >
+                        Mobile
+                      </button>
+                    </div>
+                  </div>
+                  <div className="w-full flex justify-center bg-[#FAF8F4] border border-[#E8E1D3] rounded-xl p-2">
+                    <div
+                      className={`relative overflow-hidden bg-[#FAF6EE] border border-[#E8E1D3] aspect-[1460/290] ${
+                        previewMode === "desktop" ? "w-full" : "w-[390px] max-w-full"
+                      }`}
+                    >
+                      {isVideoMedia(
+                        previewMode === "mobile" && draftBanner.mobileImage
+                          ? draftBanner.mobileImage
+                          : draftBanner.image
+                      ) ? (
+                        <video
+                          src={
+                            previewMode === "mobile" && draftBanner.mobileImage
+                              ? draftBanner.mobileImage
+                              : draftBanner.image
+                          }
+                          autoPlay
+                          muted
+                          loop
+                          playsInline
+                          className={`w-full h-full ${
+                            draftBanner.fitMode === "contain" ? "object-contain" : "object-cover"
+                          }`}
+                          style={{
+                            objectPosition: `${draftBanner.focusX ?? 50}% ${draftBanner.focusY ?? 50}%`,
+                          }}
+                        />
+                      ) : (
+                        /* eslint-disable-next-line @next/next/no-img-element */
+                        <img
+                          src={
+                            previewMode === "mobile" && draftBanner.mobileImage
+                              ? draftBanner.mobileImage
+                              : draftBanner.image
+                          }
+                          alt={draftBanner.title || "New Ad Banner Preview"}
+                          className={`w-full h-full ${
+                            draftBanner.fitMode === "contain" ? "object-contain" : "object-cover"
+                          }`}
+                          style={{
+                            objectPosition: `${draftBanner.focusX ?? 50}% ${draftBanner.focusY ?? 50}%`,
+                          }}
+                        />
+                      )}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-[#1E1916] mb-1">
+                    Banner Title *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. Neem Comb Festive Offer"
+                    value={draftBanner.title}
+                    onChange={(e) =>
+                      setDraftBanner((p) => (p ? { ...p, title: e.target.value } : p))
+                    }
+                    className="w-full px-3 py-2 rounded-xl border border-[#E8E1D3] text-sm focus:outline-none focus:border-[#B81D24]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-[#1E1916] mb-1">
+                    Show Below Which Section?
+                  </label>
+                  <select
+                    value={draftBanner.placement}
+                    onChange={(e) =>
+                      setDraftBanner((p) =>
+                        p ? { ...p, placement: e.target.value as AdBannerPlacement } : p
+                      )
+                    }
+                    className="w-full px-3 py-2 rounded-xl border border-[#E8E1D3] text-sm bg-white focus:outline-none focus:border-[#B81D24]"
+                  >
+                    {AD_BANNER_PLACEMENTS.map((p) => (
+                      <option key={p.value} value={p.value}>
+                        {p.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-semibold text-[#1E1916] mb-1">
+                    Banner Image / GIF / Video (1460 × 290 px) *
+                  </label>
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      required
+                      placeholder="Upload a file or paste image/GIF/video URL"
+                      value={draftBanner.image}
+                      onChange={(e) =>
+                        setDraftBanner((p) => (p ? { ...p, image: e.target.value } : p))
+                      }
+                      className="w-full px-3 py-2 rounded-xl border border-[#E8E1D3] text-xs focus:outline-none focus:border-[#B81D24]"
+                    />
+                    <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#E8E1D3] bg-[#FAF8F4] hover:bg-[#F4F0E7] text-xs font-semibold cursor-pointer shrink-0">
+                      {uploadingKey === `${draftBanner.id}-image` ? (
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      ) : (
+                        <Upload className="w-3.5 h-3.5" />
+                      )}
+                      <span>Upload</span>
+                      <input
+                        type="file"
+                        accept="image/*,video/mp4,video/webm"
+                        className="hidden"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          if (file) handleUpload(draftBanner.id, "image", file);
+                          e.target.value = "";
+                        }}
+                      />
+                    </label>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-[#1E1916] mb-1">
+                    Click Link (Optional)
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="/shop or /category/daily-essentials"
+                    value={draftBanner.href || ""}
+                    onChange={(e) =>
+                      setDraftBanner((p) => (p ? { ...p, href: e.target.value } : p))
+                    }
+                    className="w-full px-3 py-2 rounded-xl border border-[#E8E1D3] text-sm focus:outline-none focus:border-[#B81D24]"
+                  />
+                </div>
+
+                <div className="flex items-end justify-between gap-3">
+                  <div className="flex-1">
+                    <label className="block text-xs font-semibold text-[#1E1916] mb-1">
+                      Mobile Image / GIF (Optional)
+                    </label>
+                    <div className="flex gap-1.5">
+                      <input
+                        type="text"
+                        placeholder="Same as desktop if empty"
+                        value={draftBanner.mobileImage || ""}
+                        onChange={(e) =>
+                          setDraftBanner((p) => (p ? { ...p, mobileImage: e.target.value } : p))
+                        }
+                        className="w-full px-2.5 py-2 rounded-xl border border-[#E8E1D3] text-xs focus:outline-none focus:border-[#B81D24]"
+                      />
+                      <label className="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl border border-[#E8E1D3] bg-[#FAF8F4] hover:bg-[#F4F0E7] text-xs font-semibold cursor-pointer shrink-0">
+                        <Upload className="w-3.5 h-3.5" />
+                        <input
+                          type="file"
+                          accept="image/*,video/mp4,video/webm"
+                          className="hidden"
+                          onChange={(e) => {
+                            const file = e.target.files?.[0];
+                            if (file) handleUpload(draftBanner.id, "mobileImage", file);
+                            e.target.value = "";
+                          }}
+                        />
+                      </label>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={draftBanner.enabled}
+                    onClick={() =>
+                      setDraftBanner((p) => (p ? { ...p, enabled: !p.enabled } : p))
+                    }
+                    className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer shrink-0 ${
+                      draftBanner.enabled
+                        ? "bg-emerald-600 text-white border-emerald-700"
+                        : "bg-stone-200 text-stone-700 border-stone-300"
+                    }`}
+                  >
+                    <span>{draftBanner.enabled ? "ON" : "OFF"}</span>
+                  </button>
+                </div>
+
+                <div>
+                  <label className="flex items-center gap-1 text-xs font-semibold text-[#1E1916] mb-1">
+                    <CalendarClock className="w-3.5 h-3.5 text-[#9A742B]" />
+                    <span>Start Date &amp; Time (Optional)</span>
+                  </label>
+                  <input
+                    type="datetime-local"
+                    value={draftBanner.startAt || ""}
+                    onChange={(e) =>
+                      setDraftBanner((p) => (p ? { ...p, startAt: e.target.value } : p))
+                    }
+                    className="w-full px-3 py-2 rounded-xl border border-[#E8E1D3] text-xs focus:outline-none focus:border-[#B81D24]"
+                  />
+                </div>
+
+                <div>
+                  <label className="flex items-center gap-1 text-xs font-semibold text-[#1E1916] mb-1">
+                    <CalendarClock className="w-3.5 h-3.5 text-[#B81D24]" />
+                    <span>End Date &amp; Time (Auto-Off)</span>
+                  </label>
+                  <input
+                    type="datetime-local"
+                    value={draftBanner.endAt || ""}
+                    onChange={(e) =>
+                      setDraftBanner((p) => (p ? { ...p, endAt: e.target.value } : p))
+                    }
+                    className="w-full px-3 py-2 rounded-xl border border-[#E8E1D3] text-xs focus:outline-none focus:border-[#B81D24]"
+                  />
+                </div>
+              </div>
+
+              <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-[#F2ECE0]">
+                <button
+                  type="button"
+                  onClick={() => setDraftBanner(null)}
+                  className="px-4 py-2 rounded-xl border border-[#E8E1D3] bg-white hover:bg-[#FAF8F4] text-sm font-semibold text-[#1E1916] cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={saving}
+                  className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-[#B81D24] hover:bg-[#96141A] text-white text-sm font-semibold shadow-sm disabled:opacity-60 cursor-pointer"
+                >
+                  {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
+                  <span>{saving ? "Saving..." : "Add & Save Banner"}</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        )}
 
         {toast && (
           <div
@@ -337,21 +681,45 @@ export default function AdminAdBannersPage() {
                             : "w-[390px] max-w-full"
                         }`}
                       >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={
-                            previewMode === "mobile" && banner.mobileImage
-                              ? banner.mobileImage
-                              : banner.image
-                          }
-                          alt={banner.title}
-                          className={`w-full h-full ${
-                            banner.fitMode === "contain" ? "object-contain" : "object-cover"
-                          }`}
-                          style={{
-                            objectPosition: `${banner.focusX ?? 50}% ${banner.focusY ?? 50}%`,
-                          }}
-                        />
+                        {isVideoMedia(
+                          previewMode === "mobile" && banner.mobileImage
+                            ? banner.mobileImage
+                            : banner.image
+                        ) ? (
+                          <video
+                            src={
+                              previewMode === "mobile" && banner.mobileImage
+                                ? banner.mobileImage
+                                : banner.image
+                            }
+                            autoPlay
+                            muted
+                            loop
+                            playsInline
+                            className={`w-full h-full ${
+                              banner.fitMode === "contain" ? "object-contain" : "object-cover"
+                            }`}
+                            style={{
+                              objectPosition: `${banner.focusX ?? 50}% ${banner.focusY ?? 50}%`,
+                            }}
+                          />
+                        ) : (
+                          /* eslint-disable-next-line @next/next/no-img-element */
+                          <img
+                            src={
+                              previewMode === "mobile" && banner.mobileImage
+                                ? banner.mobileImage
+                                : banner.image
+                            }
+                            alt={banner.title}
+                            className={`w-full h-full ${
+                              banner.fitMode === "contain" ? "object-contain" : "object-cover"
+                            }`}
+                            style={{
+                              objectPosition: `${banner.focusX ?? 50}% ${banner.focusY ?? 50}%`,
+                            }}
+                          />
+                        )}
                       </div>
                     </div>
 
@@ -469,7 +837,7 @@ export default function AdminAdBannersPage() {
 
                     <div>
                       <label className="block text-xs font-semibold text-[#1E1916] mb-1">
-                        Desktop Banner Image (Recommended: 1460 × 290 px)
+                        Desktop Banner Image / GIF / Video (1460 × 290 px)
                       </label>
                       <div className="flex gap-2">
                         <input
@@ -487,7 +855,7 @@ export default function AdminAdBannersPage() {
                           <span>Upload</span>
                           <input
                             type="file"
-                            accept="image/*"
+                            accept="image/*,video/mp4,video/webm"
                             className="hidden"
                             onChange={(e) => {
                               const file = e.target.files?.[0];
@@ -497,11 +865,18 @@ export default function AdminAdBannersPage() {
                           />
                         </label>
                       </div>
+                      {(isVideoMedia(banner.image) || isGifMedia(banner.image)) && (
+                        <p className="text-[11px] text-[#2E7D32] font-semibold mt-1">
+                          {isVideoMedia(banner.image)
+                            ? "Silent autoplay video — plays 2× before advancing."
+                            : `Animated GIF — plays 2× (${((banner.gifDurationMs || 3000) * 2 / 1000).toFixed(1)}s) before advancing.`}
+                        </p>
+                      )}
                     </div>
 
                     <div>
                       <label className="block text-xs font-semibold text-[#1E1916] mb-1">
-                        Mobile Banner Image (Optional · 1460 × 290 px)
+                        Mobile Banner Image / GIF (Optional · 1460 × 290 px)
                       </label>
                       <div className="flex gap-2">
                         <input
@@ -520,7 +895,7 @@ export default function AdminAdBannersPage() {
                           <span>Upload</span>
                           <input
                             type="file"
-                            accept="image/*"
+                            accept="image/*,video/mp4,video/webm"
                             className="hidden"
                             onChange={(e) => {
                               const file = e.target.files?.[0];

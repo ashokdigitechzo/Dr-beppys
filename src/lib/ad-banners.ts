@@ -28,6 +28,17 @@ export interface AdBannerItem {
   focusX?: number;
   focusY?: number;
   fitMode?: "cover" | "contain";
+  gifDurationMs?: number;
+}
+
+export function isVideoMedia(url?: string): boolean {
+  if (!url) return false;
+  return /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(url) || url.startsWith("data:video/");
+}
+
+export function isGifMedia(url?: string): boolean {
+  if (!url) return false;
+  return /\.gif(\?.*)?$/i.test(url) || url.startsWith("data:image/gif");
 }
 
 export const DEFAULT_SAMPLE_AD_BANNERS: AdBannerItem[] = [
@@ -84,6 +95,11 @@ export function sanitizeAdBanners(input: unknown): AdBannerItem[] {
     const focusX = Number.isFinite(focusXRaw) ? Math.max(0, Math.min(100, Math.round(focusXRaw))) : 50;
     const focusY = Number.isFinite(focusYRaw) ? Math.max(0, Math.min(100, Math.round(focusYRaw))) : 50;
     const fitMode: "cover" | "contain" = raw.fitMode === "contain" ? "contain" : "cover";
+    const gifRaw = Number(raw.gifDurationMs);
+    const gifDurationMs =
+      Number.isFinite(gifRaw) && gifRaw >= 300 && gifRaw <= 60000
+        ? Math.round(gifRaw)
+        : undefined;
 
     out.push({
       id: idBase,
@@ -98,6 +114,7 @@ export function sanitizeAdBanners(input: unknown): AdBannerItem[] {
       focusX,
       focusY,
       fitMode,
+      gifDurationMs,
     });
   }
 

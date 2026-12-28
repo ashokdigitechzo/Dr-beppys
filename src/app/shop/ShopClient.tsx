@@ -17,6 +17,7 @@ import {
   Pause,
   Play,
   ArrowRight,
+  Leaf,
 } from "lucide-react";
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { Product, Category } from "@/types";
@@ -898,79 +899,40 @@ export const ShopClient: React.FC<{
             })}
           </div>
 
-          {/* Smooth light-cream gradient from left edge fading out cleanly before the right-side products */}
+          {/* Soft dark warm scrim on left so white & gold typography pops cleanly over the wood photo */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 w-full lg:w-[58%] z-[5] bg-gradient-to-b from-[#FAF6DF]/85 via-[#FAF6DF]/75 to-[#FAF6DF]/60 lg:bg-gradient-to-r lg:from-[#FAF6DF]/90 lg:via-[#FAF6DF]/72 lg:via-65% lg:to-transparent"
+            className="pointer-events-none absolute inset-0 z-[5] bg-gradient-to-b from-[#1E1916]/75 via-[#1E1916]/55 to-[#1E1916]/45 lg:bg-gradient-to-r lg:from-[#1E1916]/80 lg:via-[#1E1916]/45 lg:to-transparent"
           />
 
           {/* Left-Aligned on Desktop / Centered on Mobile Content */}
           <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="relative max-w-xl mx-auto lg:mx-0 flex flex-col items-center lg:items-start text-center lg:text-left">
-              {/* Eyebrow: ——— Shop Dr Beppy's ——— + leaf accent */}
-              <div className="relative inline-flex items-center justify-center gap-3 mb-2 drop-shadow-[0_1px_8px_rgba(255,252,235,0.95)]">
-                <span className="w-8 sm:w-10 h-[1.5px] bg-[#1A4E14]" aria-hidden="true" />
-                <span className="text-base sm:text-xl font-bold text-[#14440E] tracking-[0.01em]">
-                  Shop Dr Beppy&apos;s
-                </span>
-                <span className="w-8 sm:w-10 h-[1.5px] bg-[#1A4E14]" aria-hidden="true" />
-                <Image
-                  src="/images/drbeepys/hero-leaves-cluster.png"
-                  alt=""
-                  width={44}
-                  height={36}
-                  aria-hidden="true"
-                  className="hidden sm:block w-10 h-auto -ml-1 -mt-3 pointer-events-none"
-                />
+            <div className="max-w-xl mx-auto lg:mx-0 flex flex-col items-center lg:items-start text-center lg:text-left">
+              {/* Pill Eyebrow */}
+              <div className="inline-flex items-center gap-2 rounded-full bg-black/45 border border-white/15 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#E8D399] backdrop-blur-sm mb-3">
+                <Leaf className="w-3.5 h-3.5 text-[#A5D6A7]" aria-hidden="true" />
+                <span>Shop Dr Beppy&apos;s</span>
               </div>
 
               {/* Main Display Headline */}
-              <h1 className="font-bold tracking-tight leading-[1.06] text-4xl sm:text-5xl lg:text-[56px] mb-2.5">
-                <span className="hero-text-outline text-[#1D5E16]">Daily</span>{" "}
-                <span className="hero-text-outline-lg text-[#7D380C]">Eco Essentials</span>
+              <h1 className="font-bold tracking-tight leading-[1.08] text-4xl sm:text-5xl lg:text-[56px] text-white drop-shadow-md mb-3">
+                Daily{" "}
+                <span className="text-[#F5D042] block sm:inline">Eco Essentials</span>
               </h1>
 
-              {/* Subtitle + Curved Green Underline */}
-              <div className="inline-flex flex-col items-center lg:items-start mb-5">
-                <p className="text-sm sm:text-base lg:text-[17px] font-bold text-[#143D10] leading-snug drop-shadow-[0_1px_8px_rgba(255,252,235,0.95)]">
-                  Neem wood combs, bamboo crafts and more across all our collections.
-                </p>
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 240 14"
-                  className="w-44 sm:w-56 h-3 mt-1"
-                  fill="none"
-                >
-                  <path
-                    d="M4 9 C70 2, 165 2, 236 8"
-                    stroke="#3B8D20"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </div>
+              {/* Subtitle */}
+              <p className="text-sm sm:text-base lg:text-[17px] text-[#F4EFE6] leading-relaxed mb-6 drop-shadow">
+                Neem wood combs, bamboo crafts and more across all our collections.
+              </p>
 
-              {/* Glossy Shop Now Button with Left Burst Drops */}
-              <div className="inline-flex items-center gap-2.5">
-                <svg aria-hidden="true" viewBox="0 0 26 38" className="w-5 h-7 shrink-0">
-                  <path
-                    d="M21,8 L7,3 M19,19 L3,19 M21,30 L7,35"
-                    fill="none"
-                    stroke="#366E24"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                  />
-                </svg>
-                <a
-                  href="#shop-products"
-                  className="btn-shine inline-flex items-center gap-3 rounded-full bg-gradient-to-b from-[#2A721E] via-[#1B5114] to-[#11370C] hover:from-[#236219] hover:to-[#0C2908] active:scale-[0.98] text-white font-bold text-sm sm:text-base pl-6 pr-2 py-2 border-2 border-[#D9B64E] shadow-[0_10px_24px_rgba(25,71,21,0.34)] transition-[transform,background-color] duration-fast group"
-                >
-                  <span>Shop Now</span>
-                  <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white text-[#194715] flex items-center justify-center transition-transform duration-fast group-hover:translate-x-0.5">
-                    <ArrowRight className="w-4 h-4 stroke-[2.6]" aria-hidden="true" />
-                  </span>
-                </a>
-              </div>
+              {/* Crimson Pill CTA Button */}
+              <a
+                href="#shop-products"
+                className="btn-shine inline-flex items-center gap-2 rounded-full bg-[#B81D24] hover:bg-[#96141A] active:scale-[0.98] text-white font-semibold text-xs sm:text-sm px-6 py-3 shadow-[0_6px_18px_rgba(184,29,36,0.35)] transition-[transform,background-color] duration-fast group"
+              >
+                <span>Shop Now</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-fast group-hover:translate-x-0.5" aria-hidden="true" />
+              </a>
             </div>
           </div>
 
