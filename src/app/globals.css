@@ -5,6 +5,11 @@
 /* Brand accent face (Michroma): small uppercase labels and badges only. One weight exists, so the
    weight is pinned to 400 (no synthetic bold) and tracking stays tight because the face is wide. */
 @layer utilities {
+  .font-serif,
+  .font-sans,
+  .font-handwriting {
+    font-family: var(--font-poppins), var(--font-tamil), system-ui, -apple-system, sans-serif !important;
+  }
   .font-accent {
     font-family: var(--font-poppins), var(--font-tamil), system-ui, -apple-system, sans-serif;
     font-weight: 400;
@@ -18,7 +23,7 @@
     font-family: var(--font-poppins), var(--font-tamil), system-ui, -apple-system, sans-serif;
   }
   .font-hero-display {
-    font-family: var(--font-hero-display), var(--font-featured-sans), system-ui, sans-serif;
+    font-family: var(--font-poppins), var(--font-tamil), system-ui, -apple-system, sans-serif;
   }
   .tabular-nums {
     font-family: var(--font-poppins), var(--font-tamil), system-ui, -apple-system, sans-serif;
@@ -34,7 +39,13 @@
 }
 
 html,
-body {
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-poppins), var(--font-tamil), system-ui, -apple-system, sans-serif;
 }
 
@@ -76,7 +87,7 @@ html {
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-poppins), var(--font-tamil), system-ui, -apple-system, sans-serif;
   overflow-x: clip;
   max-width: 100vw;
   width: 100%;
@@ -948,7 +959,7 @@ html.has-leaf-cursor [contenteditable="true"] {
 }
 
 .font-hero-script {
-  font-family: var(--font-hero-script), var(--font-caveat), cursive;
+  font-family: var(--font-poppins), var(--font-tamil), system-ui, -apple-system, sans-serif;
 }
 @keyframes trustSpinCW {
   from { transform: rotate(0deg); }

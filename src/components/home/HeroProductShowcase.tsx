@@ -208,10 +208,10 @@ export const HeroProductShowcase: React.FC<HeroProductShowcaseProps> = ({ produc
           <div className="lg:col-span-5 lg:pt-4 flex flex-col items-center text-center">
             {/* Tagline + Curved Stem seamlessly connected into Real Leaf Cluster */}
             <div className="relative inline-flex flex-col items-center mb-1">
-              <p className="relative z-10 font-hero-script text-[15px] sm:text-[19px] lg:text-[21px] leading-none text-[#1A5814] -rotate-[2deg] tracking-[0.01em] whitespace-nowrap pr-11 sm:pr-[68px] lg:pr-[74px]">
+              <p className="relative z-10 font-hero-script font-semibold text-[13.5px] sm:text-[18px] lg:text-[20px] leading-none text-[#1A5814] -rotate-[2deg] tracking-[0.01em] whitespace-nowrap pr-12 sm:pr-[68px] lg:pr-[74px]">
                 Natural Care for a Better Tomorrow
               </p>
-              <div className="relative w-[265px] sm:w-[375px] lg:w-[390px] h-6 sm:h-7 -mt-1 sm:-mt-1.5">
+              <div className="relative w-[290px] sm:w-[375px] lg:w-[390px] h-6 sm:h-7 -mt-1 sm:-mt-1.5">
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 415 28"

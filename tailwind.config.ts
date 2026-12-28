@@ -82,7 +82,7 @@ const config: Config = {
       fontFamily: {
         serif: ["var(--font-poppins)", "var(--font-tamil)", "system-ui", "-apple-system", "sans-serif"],
         sans: ["var(--font-poppins)", "var(--font-tamil)", "system-ui", "-apple-system", "sans-serif"],
-        handwriting: ["var(--font-caveat)", "cursive"],
+        handwriting: ["var(--font-poppins)", "var(--font-tamil)", "system-ui", "-apple-system", "sans-serif"],
         "featured-serif": ["var(--font-poppins)", "var(--font-tamil)", "system-ui", "-apple-system", "sans-serif"],
         "featured-sans": ["var(--font-poppins)", "var(--font-tamil)", "system-ui", "-apple-system", "sans-serif"],
       },
