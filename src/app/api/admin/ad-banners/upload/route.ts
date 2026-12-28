@@ -6,9 +6,9 @@ import { log } from "@/lib/logger";
 
 const MAX_VIDEO_BYTES = 20 * 1024 * 1024;
 
-function detectVideoExtension(buf: Buffer): "mp4" | "webm" | null {
+function detectVideoExtension(buf: Buffer): ".mp4" | ".webm" | null {
   if (buf.length >= 12 && buf.toString("ascii", 4, 8) === "ftyp") {
-    return "mp4";
+    return ".mp4";
   }
   if (
     buf.length >= 4 &&
@@ -17,7 +17,7 @@ function detectVideoExtension(buf: Buffer): "mp4" | "webm" | null {
     buf[2] === 0xdf &&
     buf[3] === 0xa3
   ) {
-    return "webm";
+    return ".webm";
   }
   return null;
 }
@@ -68,7 +68,7 @@ export async function POST(req: NextRequest) {
         );
       }
       const filename = randomUploadName(videoExt);
-      const mime = videoExt === "mp4" ? "video/mp4" : "video/webm";
+      const mime = videoExt === ".mp4" ? "video/mp4" : "video/webm";
       const url = await saveUpload("", filename, buffer, mime);
       invalidateCatalog();
       return NextResponse.json({ success: true, url, mediaType: "video" });
