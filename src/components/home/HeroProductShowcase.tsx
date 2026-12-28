@@ -300,8 +300,8 @@ export const HeroProductShowcase: React.FC<HeroProductShowcaseProps> = ({ produc
             </h1>
 
             {/* Subtitle Pill */}
-            <div className="mt-2.5 mb-3.5 inline-flex items-center justify-center gap-2 rounded-full bg-[#FAF5DF]/95 border-[1.5px] border-[#5E8D38] px-5 py-1.5 shadow-[0_4px_12px_rgba(25,52,18,0.08)]">
-              <span className="font-hero-display font-semibold text-[13px] sm:text-[14.5px] text-[#1A4314] tracking-[0.01em]">
+            <div className="mt-2.5 mb-3.5 inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-[#FAF5DF]/95 border-[1.5px] border-[#5E8D38] px-3 sm:px-5 py-1 sm:py-1.5 shadow-[0_4px_12px_rgba(25,52,18,0.08)]">
+              <span className="font-hero-display font-semibold text-[10.5px] sm:text-[14.5px] text-[#1A4314] tracking-[0.01em] whitespace-nowrap">
                 Wooden Toys • Herbal Care • Neem Comb &amp; More
               </span>
               <Image
@@ -310,7 +310,7 @@ export const HeroProductShowcase: React.FC<HeroProductShowcaseProps> = ({ produc
                 width={32}
                 height={32}
                 aria-hidden="true"
-                className="w-4 h-4 object-contain shrink-0"
+                className="w-3.5 h-3.5 sm:w-4 sm:h-4 object-contain shrink-0"
               />
             </div>
 
