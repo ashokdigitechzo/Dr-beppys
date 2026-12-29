@@ -6,6 +6,10 @@ import { updateAiJobInDb } from "./ai-studio-store";
 import { readStoredImage, saveUpload } from "./file-storage";
 
 export type AiStylePresetId =
+  | "white-background"
+  | "product-in-use"
+  | "feature-callout-arrows"
+  | "product-case-study"
   | "clean-studio"
   | "botanical-lifestyle"
   | "warm-heritage"
@@ -16,9 +20,47 @@ export interface AiStylePreset {
   label: string;
   description: string;
   promptTemplate: string;
+  allowAnnotations?: boolean;
 }
 
+export const PRODUCT_PACK_PRESET_IDS: AiStylePresetId[] = [
+  "white-background",
+  "product-in-use",
+  "feature-callout-arrows",
+  "product-case-study",
+];
+
 export const AI_STYLE_PRESETS: AiStylePreset[] = [
+  {
+    id: "white-background",
+    label: "1. Pure White Background",
+    description: "Crisp pure #FFFFFF e-commerce studio shot with soft contact shadow.",
+    promptTemplate:
+      "Place this exact product centered on a pure crisp white (#FFFFFF) e-commerce studio background with a soft natural contact shadow beneath it, even studio lighting, and clean sharp edges.",
+  },
+  {
+    id: "product-in-use",
+    label: "2. Product in Use (Lifestyle)",
+    description: "Realistic usage scene tailored to this product in a warm natural setting.",
+    promptTemplate:
+      "Show this exact product being naturally held and used in a serene, sunlit natural home setting with warm morning light and fresh greenery in the background.",
+  },
+  {
+    id: "feature-callout-arrows",
+    label: "3. Feature Arrow Callouts",
+    description: "Product with clean pointer arrows highlighting material & craft features.",
+    promptTemplate:
+      "Present this exact product centered on a clean warm cream-white studio background with 3 minimalist dark-green pointer arrows pointing to distinct parts of the product, each with a short crisp 2-word label highlighting its natural material and craft.",
+    allowAnnotations: true,
+  },
+  {
+    id: "product-case-study",
+    label: "4. Product + Short Case Study",
+    description: "Product paired with a concise 3-point material & everyday benefit card.",
+    promptTemplate:
+      "Create a clean editorial e-commerce card with this exact product prominently displayed on the left and a short, concise 3-bullet product story & benefit summary on the right in crisp dark-green and warm-gold typography on a soft cream background.",
+    allowAnnotations: true,
+  },
   {
     id: "clean-studio",
     label: "Clean Editorial Studio",
@@ -48,6 +90,56 @@ export const AI_STYLE_PRESETS: AiStylePreset[] = [
       "Display this exact product unchanged on a smooth matte sand-colored stone pedestal with clean minimal composition and soft directional shadows.",
   },
 ];
+
+/**
+ * Tailors the preset prompt to the specific product & category (e.g. comb -> hair combing ritual,
+ * thailam -> herbal scalp oil ritual, wooden/bamboo craft -> eco lifestyle usage).
+ */
+export function resolvePresetPromptTemplate(
+  preset: AiStylePreset,
+  productName?: string,
+  categoryName?: string
+): string {
+  const hint = `${productName || ""} ${categoryName || ""}`.toLowerCase();
+  const isComb = /comb|brush|detangle|massager/.test(hint);
+  const isOil = /thailam|oil|serum|herbal/.test(hint);
+  const isIncense = /incense|dhoop|divine|sambrani|agarbatti|perfume|oudh/.test(hint);
+
+  if (preset.id === "product-in-use") {
+    if (isComb) {
+      return "Show this exact wooden comb being gently used by an Indian woman combing her natural dark hair in a serene, sunlit natural home or garden setting with warm morning light and soft botanical greenery.";
+    }
+    if (isOil) {
+      return "Show this exact herbal oil bottle in a calm daily hair-care ritual, with an Indian woman gently applying herbal oil to her forehead and hair roots in warm morning sunlight with fresh neem leaves.";
+    }
+    if (isIncense) {
+      return "Show this exact product placed in a peaceful, sunlit traditional Indian home sanctuary with gentle warm ambiance and fresh greenery in the background.";
+    }
+    return preset.promptTemplate;
+  }
+
+  if (preset.id === "feature-callout-arrows") {
+    if (isComb) {
+      return "Present this exact comb centered on a clean warm cream-white studio background with 3 minimalist dark-green pointer arrows pointing to distinct parts of the comb, labeled with ultra-short 2-word callouts: 'Neem Wood', 'Rounded Teeth', and 'Smooth Grip'.";
+    }
+    if (isOil) {
+      return "Present this exact bottle centered on a clean warm cream-white studio background with 3 minimalist dark-green pointer arrows pointing to distinct parts of the product, labeled with ultra-short 2-word callouts: 'Herbal Infusion', 'Easy Dropper', and 'Amber Glass'.";
+    }
+    return preset.promptTemplate;
+  }
+
+  if (preset.id === "product-case-study") {
+    if (isComb) {
+      return "Create a clean editorial e-commerce card with this exact comb prominently displayed on the left and a short, concise 3-bullet 'Quick Product Story' panel on the right in crisp dark-green and warm-gold typography on a soft cream background: '100% Neem Wood', 'Gentle on Scalp', 'Plastic-Free Care'.";
+    }
+    if (isOil) {
+      return "Create a clean editorial e-commerce card with this exact bottle prominently displayed on the left and a short, concise 3-bullet 'Quick Product Story' panel on the right in crisp dark-green and warm-gold typography on a soft cream background: 'Traditional Herbs', 'Daily Scalp Ritual', 'Pure & Natural'.";
+    }
+    return preset.promptTemplate;
+  }
+
+  return preset.promptTemplate;
+}
 
 export interface AiServiceStatus {
   configured: boolean;

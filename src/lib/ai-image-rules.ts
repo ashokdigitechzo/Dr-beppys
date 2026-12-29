@@ -112,18 +112,29 @@ export function sanitizeArtDirection(text: unknown): string {
   return text.replace(/\s+/g, " ").trim().slice(0, ART_DIRECTION_MAX);
 }
 
-/** Fixed rules appended to every prompt (part of PROMPT_VERSION). */
+/** Fixed rules appended to every unannotated prompt (part of PROMPT_VERSION). */
 export const PROMPT_GUARD =
   "Keep the product exactly as in the photo: same shape, colour, material, markings and packaging. " +
   "Do not add any text, words, numbers, logos, badges, seals, certification marks, labels, prices or claims. " +
   "Do not add other products.";
 
-export function buildImagePrompt(params: { presetTemplate: string; artDirection?: string; productName?: string }): string {
+/** Rules for callout-arrow & short case-study product visuals where concise labels are requested. */
+export const ANNOTATED_PROMPT_GUARD =
+  "Keep the product itself exactly as in the photo: same shape, colour, material, markings and packaging. " +
+  "Do not add prices, discount badges, or unapproved medical claims. " +
+  "Keep any annotation text ultra-short, crisp, and legible.";
+
+export function buildImagePrompt(params: {
+  presetTemplate: string;
+  artDirection?: string;
+  productName?: string;
+  allowAnnotations?: boolean;
+}): string {
   return [
     params.presetTemplate.trim(),
     sanitizeArtDirection(params.artDirection),
     params.productName ? `The product is: ${sanitizeArtDirection(params.productName).slice(0, 120)}.` : "",
-    PROMPT_GUARD,
+    params.allowAnnotations ? ANNOTATED_PROMPT_GUARD : PROMPT_GUARD,
   ]
     .filter(Boolean)
     .join(" ");

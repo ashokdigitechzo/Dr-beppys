@@ -2,7 +2,13 @@ import path from "path";
 import { NextRequest, NextResponse, after } from "next/server";
 import { getAdminSession } from "@/lib/session";
 import { rateLimitAsync } from "@/lib/rate-limit";
-import { AI_STYLE_PRESETS, getAiServiceStatus, runAiImageJob } from "@/lib/ai-service";
+import {
+  AI_STYLE_PRESETS,
+  PRODUCT_PACK_PRESET_IDS,
+  getAiServiceStatus,
+  resolvePresetPromptTemplate,
+  runAiImageJob,
+} from "@/lib/ai-service";
 import { getAiJobByIdFromDb, reserveAiJob } from "@/lib/ai-studio-store";
 import { readStoredImage } from "@/lib/file-storage";
 import { PROMPT_VERSION, buildImagePrompt, ratesForModel, checkSourceImageUrl, sanitizeArtDirection } from "@/lib/ai-image-rules";
@@ -57,9 +63,12 @@ export async function POST(req: NextRequest) {
   const outputSize = (previous?.outputSize ?? body.outputSize) === "1:1" ? "1:1" : "4:3";
   const productId = (previous?.productId ?? (typeof body.productId === "string" ? body.productId.slice(0, 50) : "")) || undefined;
   const productName = (previous?.productName ?? (typeof body.productName === "string" ? body.productName.trim().slice(0, 200) : "")) || undefined;
+  const categoryName = typeof body.categoryName === "string" ? body.categoryName.trim().slice(0, 120) : undefined;
+  const isPack = !previous && body.pack === true;
 
-  const preset = AI_STYLE_PRESETS.find((p) => p.id === stylePreset);
-  if (!preset) return fail(400, "BAD_PRESET", "Choose one of the studio styles.");
+  const targetPresetIds = isPack ? PRODUCT_PACK_PRESET_IDS : [stylePreset];
+  const presets = targetPresetIds.map((id) => AI_STYLE_PRESETS.find((p) => p.id === id));
+  if (presets.some((p) => !p)) return fail(400, "BAD_PRESET", "Choose one of the studio styles.");
 
   // Source photo must be a stored original (public/uploads, public/images or our Blob uploads)
   const source = checkSourceImageUrl(originalImageUrl, path.join(process.cwd(), "public"));
@@ -68,30 +77,55 @@ export async function POST(req: NextRequest) {
     return fail(400, "SOURCE_MISSING", "The source photo file was not found. Upload it again.");
   }
 
-  const finalPrompt = buildImagePrompt({ presetTemplate: preset.promptTemplate, artDirection, productName });
-  const reserved = await reserveAiJob({
-    productId,
-    productName,
-    originalImageUrl,
-    prompt: artDirection,
-    stylePreset,
-    openaiModel: service.model,
-    promptVersion: PROMPT_VERSION,
-    finalPrompt,
-    outputSize,
-    requestedBy: session.email || session.sub,
-  });
-  if (!reserved.ok) {
-    return fail(402, reserved.decision.code, reserved.decision.message);
+  const jobs = [];
+  for (const preset of presets) {
+    if (!preset) continue;
+    const presetTemplate = resolvePresetPromptTemplate(preset, productName, categoryName);
+    const finalPrompt = buildImagePrompt({
+      presetTemplate,
+      artDirection,
+      productName,
+      allowAnnotations: preset.allowAnnotations,
+    });
+    const reserved = await reserveAiJob({
+      productId,
+      productName,
+      originalImageUrl,
+      prompt: artDirection,
+      stylePreset: preset.id,
+      openaiModel: service.model,
+      promptVersion: PROMPT_VERSION,
+      finalPrompt,
+      outputSize,
+      requestedBy: session.email || session.sub,
+    });
+    if (!reserved.ok) {
+      if (jobs.length === 0) {
+        return fail(402, reserved.decision.code, reserved.decision.message);
+      }
+      break;
+    }
+    jobs.push(reserved.job);
   }
 
   // Generation takes up to ~2 minutes; run it after the response so no request is held open.
-  const jobId = reserved.job.id;
   const sourceUrl = source.url;
-  after(() => runAiImageJob(jobId, sourceUrl));
+  const jobIds = jobs.map((j) => j.id);
+  after(async () => {
+    await Promise.allSettled(jobIds.map((id) => runAiImageJob(id, sourceUrl)));
+  });
 
   return NextResponse.json(
-    { success: true, mode: "live", job: reserved.job, message: "Generating. This usually takes under a minute." },
+    {
+      success: true,
+      mode: "live",
+      job: jobs[0],
+      jobs,
+      message:
+        jobs.length > 1
+          ? `Generating ${jobs.length} product images (White BG, Usage, Arrows & Case Study)…`
+          : "Generating. This usually takes under a minute.",
+    },
     { status: 202 }
   );
 }

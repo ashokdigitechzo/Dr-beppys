@@ -71,6 +71,7 @@ function errorText(data: Record<string, unknown>, fallback: string): string {
 export const ProductAiStudioPanel: React.FC<ProductAiStudioPanelProps> = ({
   productId,
   productName,
+  categoryName,
   currentImages,
   onApproveImage,
 }) => {
@@ -84,11 +85,12 @@ export const ProductAiStudioPanel: React.FC<ProductAiStudioPanelProps> = ({
   const [studioLoadError, setStudioLoadError] = useState(false);
   const [usage, setUsage] = useState<StudioUsage | null>(null);
   const [permissions, setPermissions] = useState<StudioPermissions | null>(null);
-  /** The job currently being generated in the background (polled until it finishes) */
-  const [activeJobId, setActiveJobId] = useState<string | null>(null);
+  /** Jobs currently being generated in the background (polled until they finish) */
+  const [activeJobIds, setActiveJobIds] = useState<string[]>([]);
+  const [autoGeneratePack, setAutoGeneratePack] = useState(true);
 
   const [originalImageUrl, setOriginalImageUrl] = useState("");
-  const [stylePreset, setStylePreset] = useState("clean-studio");
+  const [stylePreset, setStylePreset] = useState("white-background");
   const [outputSize, setOutputSize] = useState<"4:3" | "1:1">("4:3");
   const [prompt, setPrompt] = useState("");
   const [sessionJobIds, setSessionJobIds] = useState<string[]>([]);
@@ -158,6 +160,75 @@ export const ProductAiStudioPanel: React.FC<ProductAiStudioPanelProps> = ({
     return false;
   });
 
+  const triggerGenerate = useCallback(
+    async (opts: { regenerateJob?: AiImageJob; sourceUrlOverride?: string; pack?: boolean }) => {
+      if (generating) return;
+      const sourceUrl = opts.regenerateJob?.originalImageUrl || opts.sourceUrlOverride || originalImageUrl;
+      if (!sourceUrl) {
+        setStatusMessage({ type: "error", title: "No source photo", text: "Upload or pick an original product photo first." });
+        return;
+      }
+
+      generateStartRef.current = Date.now();
+      setElapsed(0);
+      setGenerating(true);
+      setStatusMessage(null);
+      setFailedGenerate(null);
+
+      // "Regenerate" sends only the job id: the server reuses that job's photo, style and wording
+      const body = opts.regenerateJob
+        ? { jobId: opts.regenerateJob.id }
+        : {
+            originalImageUrl: sourceUrl,
+            stylePreset,
+            pack: opts.pack === true,
+            prompt: prompt.trim(),
+            outputSize,
+            productId: productId || undefined,
+            productName: productName.trim() || undefined,
+            categoryName: categoryName?.trim() || undefined,
+          };
+
+      try {
+        const res = await fetch("/api/admin/ai-studio/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        const data = await readJson(res);
+        const returnedJobs = Array.isArray(data.jobs)
+          ? (data.jobs as AiImageJob[])
+          : data.job
+          ? [data.job as AiImageJob]
+          : [];
+
+        if (res.status === 202 && data.success && returnedJobs.length > 0) {
+          const newIds = returnedJobs.map((j) => j.id);
+          setSessionJobIds((prev) => [...newIds, ...prev.filter((id) => !newIds.includes(id))]);
+          setJobs((prev) => [...returnedJobs, ...prev.filter((j) => !newIds.includes(j.id))]);
+          setActiveJobIds(newIds);
+          return;
+        }
+        setGenerating(false);
+        if (data.mode === "provision") {
+          setStatusMessage({ type: "info", title: "AI generation is not set up", text: errorText(data, "OPENAI_API_KEY is missing on the server.") });
+        } else if (data.errorCode === "BUDGET_NOT_SET" || data.errorCode === "BUDGET_REACHED") {
+          setStatusMessage({ type: "error", title: "Monthly AI budget", text: errorText(data, "The AI budget does not allow another image.") });
+          loadStudio();
+        } else {
+          setFailedGenerate({ job: opts.regenerateJob, message: errorText(data, "The image could not be generated.") });
+        }
+      } catch {
+        setGenerating(false);
+        setFailedGenerate({ job: opts.regenerateJob, message: "Network error: the request did not reach the server. Check your connection and try again." });
+      }
+    },
+    [generating, originalImageUrl, stylePreset, prompt, outputSize, productId, productName, categoryName, loadStudio]
+  );
+
+  const handleGenerate = (regenerateJob?: AiImageJob, pack = false) =>
+    triggerGenerate({ regenerateJob, pack });
+
   const handleUploadSource = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -173,11 +244,25 @@ export const ProductAiStudioPanel: React.FC<ProductAiStudioPanelProps> = ({
       const data = await readJson(res);
       if (res.ok && data.success && typeof data.url === "string") {
         setOriginalImageUrl(data.url);
-        setStatusMessage({
-          type: "success",
-          title: "Source photo uploaded",
-          text: "Select a studio style and generate below.",
-        });
+        const canAuto =
+          autoGeneratePack &&
+          permissions?.generate !== false &&
+          serviceStatus?.configured === true &&
+          usage?.budgetUsd !== null;
+        if (canAuto) {
+          setStatusMessage({
+            type: "info",
+            title: "Source photo uploaded",
+            text: "Generating 4 product images (White BG, Usage, Arrows & Case Study)…",
+          });
+          void triggerGenerate({ sourceUrlOverride: data.url, pack: true });
+        } else {
+          setStatusMessage({
+            type: "success",
+            title: "Source photo uploaded",
+            text: "Select a studio style or click Generate All 4 Product Images below.",
+          });
+        }
       } else {
         setStatusMessage({ type: "error", title: "Upload failed", text: errorText(data, "The photo could not be uploaded.") });
       }
@@ -189,90 +274,54 @@ export const ProductAiStudioPanel: React.FC<ProductAiStudioPanelProps> = ({
     }
   };
 
-  const handleGenerate = async (regenerateJob?: AiImageJob) => {
-    if (generating) return;
-    const sourceUrl = regenerateJob?.originalImageUrl || originalImageUrl;
-    if (!sourceUrl) {
-      setStatusMessage({ type: "error", title: "No source photo", text: "Upload or pick an original product photo first." });
-      return;
-    }
-
-    generateStartRef.current = Date.now();
-    setElapsed(0);
-    setGenerating(true);
-    setStatusMessage(null);
-    setFailedGenerate(null);
-
-    // "Regenerate" sends only the job id: the server reuses that job's photo, style and wording
-    const body = regenerateJob
-      ? { jobId: regenerateJob.id }
-      : {
-          originalImageUrl: sourceUrl,
-          stylePreset,
-          prompt: prompt.trim(),
-          outputSize,
-          productId: productId || undefined,
-          productName: productName.trim() || undefined,
-        };
-
-    try {
-      const res = await fetch("/api/admin/ai-studio/generate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-      });
-      const data = await readJson(res);
-      const job = data.job as AiImageJob | undefined;
-      if (res.status === 202 && data.success && job?.id) {
-        setSessionJobIds((prev) => (prev.includes(job.id) ? prev : [job.id, ...prev]));
-        setJobs((prev) => [job, ...prev.filter((j) => j.id !== job.id)]);
-        setActiveJobId(job.id); // keeps "generating" on until the poll sees it finish
-        return;
-      }
-      setGenerating(false);
-      if (data.mode === "provision") {
-        setStatusMessage({ type: "info", title: "AI generation is not set up", text: errorText(data, "OPENAI_API_KEY is missing on the server.") });
-      } else if (data.errorCode === "BUDGET_NOT_SET" || data.errorCode === "BUDGET_REACHED") {
-        setStatusMessage({ type: "error", title: "Monthly AI budget", text: errorText(data, "The AI budget does not allow another image.") });
-        loadStudio();
-      } else {
-        setFailedGenerate({ job: regenerateJob, message: errorText(data, "The image could not be generated.") });
-      }
-    } catch {
-      setGenerating(false);
-      setFailedGenerate({ job: regenerateJob, message: "Network error: the request did not reach the server. Check your connection and try again." });
-    }
-  };
-
-  // Poll the running job until it is generated or failed (generation runs on the server in the background)
+  // Poll all running jobs until every job in the batch is generated or failed
   useEffect(() => {
-    if (!activeJobId) return;
+    if (activeJobIds.length === 0) return;
     let cancelled = false;
     let timer = 0;
     const startedAt = Date.now();
     const stop = () => {
-      setActiveJobId(null);
+      setActiveJobIds([]);
       setGenerating(false);
       loadStudio();
     };
     const poll = async () => {
       try {
-        const res = await fetch(`/api/admin/ai-studio?id=${encodeURIComponent(activeJobId)}`, { cache: "no-store" });
-        const data = await readJson(res);
+        const results = await Promise.all(
+          activeJobIds.map(async (id) => {
+            const res = await fetch(`/api/admin/ai-studio?id=${encodeURIComponent(id)}`, { cache: "no-store" });
+            const data = await readJson(res);
+            return { id, ok: res.ok, status: res.status, job: data.job as AiImageJob | undefined };
+          })
+        );
         if (cancelled) return;
-        const job = data.job as AiImageJob | undefined;
-        if (res.ok && job) {
-          setJobs((prev) => prev.map((j) => (j.id === job.id ? job : j)));
-          if (job.status === "generated") {
-            setStatusMessage({ type: "success", title: "AI draft ready", text: "Compare it with the original below before approving." });
-            return stop();
+
+        const foundJobs = results.map((r) => r.job).filter((j): j is AiImageJob => Boolean(j));
+        if (foundJobs.length > 0) {
+          setJobs((prev) => {
+            const map = new Map(foundJobs.map((j) => [j.id, j]));
+            return [...foundJobs, ...prev.filter((j) => !map.has(j.id))];
+          });
+        }
+
+        const stillRunning = foundJobs.some((j) => j.status === "queued" || j.status === "generating");
+        const missingAll = results.every((r) => r.status === 404);
+        if (missingAll) {
+          setFailedGenerate({ message: "These drafts no longer exist." });
+          return stop();
+        }
+        if (!stillRunning && foundJobs.length > 0) {
+          const generatedCount = foundJobs.filter((j) => j.status === "generated").length;
+          const failedJob = foundJobs.find((j) => j.status === "failed" || j.status === "rejected");
+          if (generatedCount > 0) {
+            setStatusMessage({
+              type: "success",
+              title: generatedCount > 1 ? `${generatedCount} AI drafts ready` : "AI draft ready",
+              text: "Compare them with the original below before approving.",
+            });
+          } else if (failedJob) {
+            setFailedGenerate({ job: failedJob, message: failedJob.errorMessage || "The image could not be generated." });
           }
-          if (job.status === "failed" || job.status === "rejected") {
-            setFailedGenerate({ job, message: job.errorMessage || "The image could not be generated." });
-            return stop();
-          }
-        } else if (res.status === 404) {
-          setFailedGenerate({ message: "This draft no longer exists." });
           return stop();
         }
       } catch {
@@ -283,7 +332,7 @@ export const ProductAiStudioPanel: React.FC<ProductAiStudioPanelProps> = ({
         setStatusMessage({
           type: "info",
           title: "Still generating",
-          text: "This is taking longer than usual. The draft will appear below when it finishes; check back in a minute.",
+          text: "This is taking longer than usual. The drafts will appear below when finished; check back in a minute.",
         });
         return stop();
       }
@@ -294,7 +343,7 @@ export const ProductAiStudioPanel: React.FC<ProductAiStudioPanelProps> = ({
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [activeJobId, loadStudio]);
+  }, [activeJobIds, loadStudio]);
 
   const runJobAction = async (jobId: string, action: JobAction, fn: () => Promise<void>) => {
     if (pending[jobId]) return; // one action per job at a time (prevents double-approval)
@@ -518,6 +567,16 @@ export const ProductAiStudioPanel: React.FC<ProductAiStudioPanelProps> = ({
             <span aria-live="polite">{uploading ? "Uploading…" : "Upload Source for AI"}</span>
             <input type="file" accept="image/*" onChange={handleUploadSource} className="sr-only" disabled={uploading} />
           </label>
+
+          <label className="flex items-start gap-2 text-[11px] text-stone-600 cursor-pointer select-none pt-0.5">
+            <input
+              type="checkbox"
+              checked={autoGeneratePack}
+              onChange={(e) => setAutoGeneratePack(e.target.checked)}
+              className="mt-0.5 rounded border-stone-300 text-[#B81D24] focus:ring-[#B81D24]"
+            />
+            <span>Auto-generate 4 images on upload (White BG, Usage, Arrows &amp; Case Study)</span>
+          </label>
         </div>
 
         {/* Presets & Size */}
@@ -592,17 +651,31 @@ export const ProductAiStudioPanel: React.FC<ProductAiStudioPanelProps> = ({
             </p>
           </div>
 
-          <Button
-            variant="dark"
-            size="md"
-            disabled={!canGenerate}
-            onClick={() => handleGenerate()}
-            state={generating ? "loading" : "idle"}
-            loadingLabel="Generating…"
-            icon={<Wand2 className="w-4 h-4 text-[#E8D399]" aria-hidden="true" />}
-          >
-            Generate AI Product Visual
-          </Button>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Button
+              variant="dark"
+              size="md"
+              disabled={!canGenerate}
+              onClick={() => handleGenerate(undefined, true)}
+              state={generating ? "loading" : "idle"}
+              loadingLabel={activeJobIds.length > 1 ? `Generating ${activeJobIds.length} images…` : "Generating…"}
+              icon={<Sparkles className="w-4 h-4 text-[#E8D399]" aria-hidden="true" />}
+            >
+              Generate All 4 Product Images
+            </Button>
+
+            <Button
+              variant="secondary"
+              size="md"
+              disabled={!canGenerate}
+              onClick={() => handleGenerate(undefined, false)}
+              state={generating ? "loading" : "idle"}
+              loadingLabel="Generating…"
+              icon={<Wand2 className="w-4 h-4 text-[#B81D24]" aria-hidden="true" />}
+            >
+              Generate Selected Style Only
+            </Button>
+          </div>
         </div>
       </div>
 
