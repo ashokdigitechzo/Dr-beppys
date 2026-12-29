@@ -6,14 +6,14 @@ import { AdminShell } from "@/components/admin/AdminShell";
 import { uploadImageFile } from "@/lib/client-image-upload";
 import {
   Upload, RotateCcw, Check, Save, ExternalLink,
-  Layers, Home, BookOpen, ShoppingBag, Grid, Phone, Lock,
+  Layers, Home, BookOpen, ShoppingBag, Grid, Phone, Lock, Package,
   AlertCircle, Eye, RefreshCw
 } from "lucide-react";
 
 interface BannerConfig {
   key: string;
   title: string;
-  page: "home" | "story" | "shop" | "category" | "contact" | "login";
+  page: "home" | "story" | "shop" | "category" | "wholesale" | "contact" | "login";
   section: string;
   description: string;
   recommendedSize: string;
@@ -353,6 +353,58 @@ const BANNER_CONFIGS: BannerConfig[] = [
     aspectRatio: "aspect-[16/7]",
     defaultUrl: "/images/drbeepys/community-bg.jpg",
   },
+
+  // ── WHOLESALE & EXPORT PAGE ──
+  {
+    key: "wholesale_hero_center",
+    title: "Wholesale 3D — center showcase image",
+    page: "wholesale",
+    section: "3D Hero Showcase (Center)",
+    description: "Center background card inside the Wholesale & Export 3D hero showcase.",
+    recommendedSize: "600 × 500 px",
+    aspectRatio: "aspect-[6/5]",
+    defaultUrl: "/images/drbeepys/cat-daily-eco-essentials.jpg",
+  },
+  {
+    key: "wholesale_hero_card_1",
+    title: "Wholesale 3D — top-left card (Bamboo Crafts)",
+    page: "wholesale",
+    section: "3D Hero Showcase (Floating Cards)",
+    description: "Top-left floating 3D product card in the Wholesale & Export hero.",
+    recommendedSize: "400 × 260 px",
+    aspectRatio: "aspect-[3/2]",
+    defaultUrl: "/images/drbeepys/cat-bamboo-crafts.jpg",
+  },
+  {
+    key: "wholesale_hero_card_2",
+    title: "Wholesale 3D — top-right card (8 Herbs Thailam)",
+    page: "wholesale",
+    section: "3D Hero Showcase (Floating Cards)",
+    description: "Top-right floating 3D product card in the Wholesale & Export hero.",
+    recommendedSize: "400 × 260 px",
+    aspectRatio: "aspect-[3/2]",
+    defaultUrl: "/images/drbeepys/cat-8-herbs-thailam.jpg",
+  },
+  {
+    key: "wholesale_hero_card_3",
+    title: "Wholesale 3D — bottom-left card (Wooden Crafts)",
+    page: "wholesale",
+    section: "3D Hero Showcase (Floating Cards)",
+    description: "Bottom-left floating 3D product card in the Wholesale & Export hero.",
+    recommendedSize: "400 × 260 px",
+    aspectRatio: "aspect-[3/2]",
+    defaultUrl: "/images/drbeepys/cat-wooden-crafts.jpg",
+  },
+  {
+    key: "wholesale_hero_card_4",
+    title: "Wholesale 3D — bottom-right card (Divine & Incense)",
+    page: "wholesale",
+    section: "3D Hero Showcase (Floating Cards)",
+    description: "Bottom-right floating 3D product card in the Wholesale & Export hero.",
+    recommendedSize: "400 × 260 px",
+    aspectRatio: "aspect-[3/2]",
+    defaultUrl: "/images/drbeepys/cat-home-incense.jpg",
+  },
 ];
 
 const TABS = [
@@ -361,6 +413,7 @@ const TABS = [
   { id: "story", label: "Our Story", icon: BookOpen, count: BANNER_CONFIGS.filter(b => b.page === "story").length },
   { id: "shop", label: "Shop", icon: ShoppingBag, count: BANNER_CONFIGS.filter(b => b.page === "shop").length },
   { id: "category", label: "Categories", icon: Grid, count: BANNER_CONFIGS.filter(b => b.page === "category").length },
+  { id: "wholesale", label: "Wholesale", icon: Package, count: BANNER_CONFIGS.filter(b => b.page === "wholesale").length },
   { id: "contact", label: "Contact", icon: Phone, count: BANNER_CONFIGS.filter(b => b.page === "contact").length },
   { id: "login", label: "Login Page", icon: Lock, count: BANNER_CONFIGS.filter(b => b.page === "login").length },
 ];

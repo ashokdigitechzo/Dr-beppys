@@ -1132,6 +1132,81 @@ html.has-leaf-cursor [contenteditable="true"] {
 @keyframes tradeCrateDrop { from { transform: translateY(-9px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes tradeCheck { from { transform: scale(0); } to { transform: scale(1); } }
 
+/* Wholesale 3D Hero Product Showcase */
+@media (prefers-reduced-motion: no-preference) {
+  .wholesale-center-3d {
+    animation: wholesaleCenter3D 7.5s ease-in-out infinite;
+  }
+  .wholesale-comb-float {
+    animation: wholesaleCombFloat 4.6s ease-in-out infinite;
+  }
+  .wholesale-float-a {
+    animation: wholesaleFloatA 5.8s ease-in-out infinite;
+  }
+  .wholesale-float-b {
+    animation: wholesaleFloatB 6.4s ease-in-out infinite;
+  }
+  .wholesale-float-c {
+    animation: wholesaleFloatC 6.1s ease-in-out infinite;
+  }
+  .wholesale-float-d {
+    animation: wholesaleFloatD 5.5s ease-in-out infinite;
+  }
+  .wholesale-glow-pulse {
+    animation: wholesaleGlowPulse 4.5s ease-in-out infinite;
+  }
+  .wholesale-ring-spin {
+    animation: wholesaleRingSpin 28s linear infinite;
+  }
+  .wholesale-leaf-float {
+    animation: wholesaleLeafFloat 5.2s ease-in-out infinite;
+  }
+}
+@keyframes wholesaleCenter3D {
+  0%, 100% {
+    transform: translateY(0px) rotateY(-6deg) rotateX(3deg);
+  }
+  50% {
+    transform: translateY(-10px) rotateY(7deg) rotateX(-3deg);
+  }
+}
+@keyframes wholesaleCombFloat {
+  0%, 100% {
+    transform: translateZ(36px) translateY(0px) rotateZ(-2deg);
+  }
+  50% {
+    transform: translateZ(46px) translateY(-6px) rotateZ(2deg);
+  }
+}
+@keyframes wholesaleFloatA {
+  0%, 100% { transform: translateZ(44px) translateY(0px) rotateY(6deg); }
+  50% { transform: translateZ(54px) translateY(-9px) rotateY(-4deg); }
+}
+@keyframes wholesaleFloatB {
+  0%, 100% { transform: translateZ(56px) translateY(-4px) rotateY(-6deg); }
+  50% { transform: translateZ(66px) translateY(7px) rotateY(5deg); }
+}
+@keyframes wholesaleFloatC {
+  0%, 100% { transform: translateZ(52px) translateY(3px) rotateY(5deg); }
+  50% { transform: translateZ(62px) translateY(-8px) rotateY(-5deg); }
+}
+@keyframes wholesaleFloatD {
+  0%, 100% { transform: translateZ(38px) translateY(-3px) rotateY(-5deg); }
+  50% { transform: translateZ(48px) translateY(8px) rotateY(5deg); }
+}
+@keyframes wholesaleGlowPulse {
+  0%, 100% { opacity: 0.75; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+@keyframes wholesaleRingSpin {
+  from { transform: rotateX(68deg) rotateZ(0deg) translateZ(-28px); }
+  to { transform: rotateX(68deg) rotateZ(360deg) translateZ(-28px); }
+}
+@keyframes wholesaleLeafFloat {
+  0%, 100% { transform: translateZ(68px) translateY(0px) rotate(-8deg); }
+  50% { transform: translateZ(78px) translateY(-8px) rotate(10deg); }
+}
+
 /* FAQ hero icon: gentle float */
 @media (prefers-reduced-motion: no-preference) {
   .faq-hero-icon { animation: faqFloat 5s ease-in-out infinite; }

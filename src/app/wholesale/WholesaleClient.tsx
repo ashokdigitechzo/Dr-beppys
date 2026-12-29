@@ -13,6 +13,7 @@ import {
   WholesaleIcon,
 } from "@/components/icons/BrandIcons";
 import { LeafBurst } from "@/components/motion/MicroAnimations";
+import { WholesaleHeroShowcase, type WholesaleHeroImages } from "@/components/wholesale/WholesaleHeroShowcase";
 
 export type TradeCategory = { id: string; slug: string; name: string };
 
@@ -104,7 +105,13 @@ function Field({ id, label, error, hint, children }: { id: string; label: string
   );
 }
 
-export function WholesaleClient({ categories }: { categories: TradeCategory[] }) {
+export function WholesaleClient({
+  categories,
+  heroImages,
+}: {
+  categories: TradeCategory[];
+  heroImages?: WholesaleHeroImages;
+}) {
   const [draft, setDraft] = useState<Draft>(EMPTY);
   const [step, setStep] = useState(0);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -284,26 +291,9 @@ export function WholesaleClient({ categories }: { categories: TradeCategory[] })
             </div>
           </div>
 
-          {/* Pallet with the collections orbiting it */}
-          <div className="lg:col-span-5 hidden sm:flex justify-center">
-            <div className="trade-orbit relative w-[320px] h-[320px]" aria-hidden="true">
-              <span className="absolute inset-0 rounded-full border border-[#E8D399]/20" />
-              <span className="absolute inset-10 rounded-full border border-dashed border-[#E8D399]/25" />
-              <span className="group absolute inset-[92px] rounded-[36px] bg-gradient-to-br from-[#2E241E] to-[#191411] border border-[#E8D399]/25 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)] flex items-center justify-center">
-                <WholesaleIcon className="w-[84px] h-[84px] text-[#E8D399] trade-hero-icon" />
-              </span>
-              <div className="trade-orbit-ring absolute inset-0">
-                {categories.slice(0, 6).map((c, i, arr) => (
-                  <span
-                    key={c.id}
-                    className="trade-orbit-chip absolute left-1/2 top-1/2 w-12 h-12 -ml-6 -mt-6 rounded-2xl bg-[#FAF8F4] text-[#7A5F14] shadow-lg flex items-center justify-center"
-                    style={{ ["--angle" as string]: `${(360 / arr.length) * i}deg` }}
-                  >
-                    <CategoryIcon slug={c.slug} name={c.name} className="w-6 h-6" />
-                  </span>
-                ))}
-              </div>
-            </div>
+          {/* 3D floating product composition showcase */}
+          <div className="lg:col-span-5 flex justify-center">
+            <WholesaleHeroShowcase images={heroImages} />
           </div>
         </div>
       </section>

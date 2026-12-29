@@ -19,6 +19,11 @@ export const DEFAULT_SITE_IMAGES: Record<string, string> = {
   contact_hero_slide_1: "/images/drbeepys/brand-story-banner.jpg",
   login_card_image: "/images/drbeepys/prod-bamboo-comb.jpg",
   login_bg_banner: "/images/drbeepys/hero-desktop.jpg",
+  wholesale_hero_center: "/images/drbeepys/cat-daily-eco-essentials.jpg",
+  wholesale_hero_card_1: "/images/drbeepys/cat-bamboo-crafts.jpg",
+  wholesale_hero_card_2: "/images/drbeepys/cat-8-herbs-thailam.jpg",
+  wholesale_hero_card_3: "/images/drbeepys/cat-wooden-crafts.jpg",
+  wholesale_hero_card_4: "/images/drbeepys/cat-home-incense.jpg",
 };
 
 const IMAGES_FILE = path.join(process.cwd(), "src", "data", "site-images.json");
