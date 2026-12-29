@@ -11,7 +11,6 @@ export const DEFAULT_SITE_IMAGES: Record<string, string> = {
   home_hero_mobile_3: "/images/drbeepys/prod-scalp-massager.jpg",
   home_brand_promise: "/images/drbeepys/brand-story-banner.jpg",
   home_lifestyle_family: "/images/drbeepys/lifestyle-craft.jpg",
-  home_community_bg: "/images/drbeepys/community-bg.jpg",
   story_hero_slide_1: "/images/drbeepys/hero-desktop.jpg",
   story_promise_banner: "/images/drbeepys/brand-story-banner.jpg",
   shop_hero_slide_1: "/images/drbeepys/hero-desktop.jpg",

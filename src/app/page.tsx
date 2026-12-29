@@ -77,7 +77,7 @@ export default async function HomePage() {
         </EditorialStoryFlow>
         <ReviewsSection initialReviews={initialReviews} />
         <AdBannerSlot banners={adSlots.below_reviews} />
-        <CommunityBanner bgImage={siteImages.home_community_bg} />
+        <CommunityBanner />
       </div>
       </main>
       <Footer />

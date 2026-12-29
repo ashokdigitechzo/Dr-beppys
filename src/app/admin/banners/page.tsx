@@ -93,16 +93,6 @@ const BANNER_CONFIGS: BannerConfig[] = [
     aspectRatio: "aspect-[16/10]",
     defaultUrl: "/images/drbeepys/lifestyle-craft.jpg",
   },
-  {
-    key: "home_community_bg",
-    title: "Home — community newsletter background",
-    page: "home",
-    section: "Footer Newsletter Section",
-    description: "Subtle background banner placed directly above the footer newsletter signup.",
-    recommendedSize: "1920 × 500 px",
-    aspectRatio: "aspect-[21/6]",
-    defaultUrl: "/images/drbeepys/community-bg.jpg",
-  },
 
   // ── OUR STORY PAGE ──
   {
