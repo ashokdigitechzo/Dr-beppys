@@ -662,27 +662,11 @@ h1, h2, h3, h4, h5, h6, p, span, a, label, li {
 @keyframes stageDrop { 0% { transform: translateY(-10px); opacity: 0; } 70% { transform: translateY(1px); opacity: 1; } 100% { transform: none; } }
 
 /* ───────────── Leaf cursor & shedding particles (src/components/motion/BrandCursor.tsx, desktop only) ───────────── */
-html.has-leaf-cursor,
-html.has-leaf-cursor body,
-html.has-leaf-cursor a,
-html.has-leaf-cursor button,
-html.has-leaf-cursor [role="button"],
-html.has-leaf-cursor [role="tab"],
-html.has-leaf-cursor label,
-html.has-leaf-cursor summary {
-  cursor: none !important;
-}
-html.has-leaf-cursor input,
-html.has-leaf-cursor textarea,
-html.has-leaf-cursor select,
-html.has-leaf-cursor [contenteditable="true"] {
-  cursor: text !important;
-}
-
+/* Keep native OS cursor visible on top of the leaf so users never lose pointer clarity */
 .leaf-cursor-pointer {
   position: relative;
-  margin: -3px 0 0 -3px;
-  transform-origin: 3px 3px;
+  margin: 6px 0 0 8px;
+  transform-origin: 0 0;
   opacity: 0;
   transition: opacity 0.18s ease, transform 0.14s ease-out;
 }
