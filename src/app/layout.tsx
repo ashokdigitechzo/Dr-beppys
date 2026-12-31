@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Serif_Display, DM_Sans, Caveat, Michroma, Noto_Sans_Tamil, Playfair_Display, Plus_Jakarta_Sans, Fredoka, Sriracha, Poppins, Merriweather } from "next/font/google";
+import { Noto_Sans_Tamil, Merriweather } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 import { CartDrawer } from "@/components/shop/CartDrawer";
@@ -22,28 +22,6 @@ export const viewport: Viewport = {
   maximumScale: 5,
 };
 
-// Heading + body fonts. The CSS variable names (--font-playfair / --font-inter) are kept so Tailwind's
-// font-serif / font-sans and every existing class keep working; only the typefaces behind them changed.
-const playfair = DM_Serif_Display({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-playfair",
-  display: "swap",
-});
-
-const inter = DM_Sans({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const caveat = Caveat({
-  subsets: ["latin"],
-  variable: "--font-caveat",
-  display: "swap",
-});
-
-// Accent face for small labels and badges only (echoes the wide geometric logo). Never for body text.
 // Tamil text (assistant replies, Tamil product copy). The browser downloads it only when Tamil characters appear.
 const notoTamil = Noto_Sans_Tamil({
   weight: ["400", "500", "600"],
@@ -51,48 +29,6 @@ const notoTamil = Noto_Sans_Tamil({
   variable: "--font-tamil",
   display: "swap",
   preload: false,
-});
-
-const michroma = Michroma({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-michroma",
-  display: "swap",
-});
-
-const featuredSerif = Playfair_Display({
-  weight: ["400", "500", "600", "700", "800"],
-  subsets: ["latin"],
-  variable: "--font-featured-serif",
-  display: "swap",
-});
-
-const featuredSans = Plus_Jakarta_Sans({
-  weight: ["400", "500", "600", "700"],
-  subsets: ["latin"],
-  variable: "--font-featured-sans",
-  display: "swap",
-});
-
-const heroDisplay = Fredoka({
-  weight: ["600", "700"],
-  subsets: ["latin"],
-  variable: "--font-hero-display",
-  display: "swap",
-});
-
-const heroScript = Sriracha({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-hero-script",
-  display: "swap",
-});
-
-const poppins = Poppins({
-  weight: ["400", "500", "600", "700", "800"],
-  subsets: ["latin"],
-  variable: "--font-poppins",
-  display: "swap",
 });
 
 const merriweather = Merriweather({
@@ -179,7 +115,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${playfair.variable} ${inter.variable} ${caveat.variable} ${michroma.variable} ${notoTamil.variable} ${featuredSerif.variable} ${featuredSans.variable} ${heroDisplay.variable} ${heroScript.variable} ${poppins.variable} ${merriweather.variable}`}>
+    <html lang="en" className={`${notoTamil.variable} ${merriweather.variable}`}>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
         <script
