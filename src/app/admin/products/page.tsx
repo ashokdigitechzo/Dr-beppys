@@ -633,7 +633,7 @@ export default function AdminProductsPage() {
                           {status}
                         </span>
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-3 py-3 whitespace-nowrap">
                         <div className="flex items-center justify-center gap-1.5">
                           {/* 0. Featured Star Toggle */}
                           <button
@@ -645,35 +645,36 @@ export default function AdminProductsPage() {
                                 ? "Homepage Featured (Click to remove)"
                                 : `Feature on Homepage (${featuredCount}/5 slots filled)`
                             }
-                            className={`p-1.5 rounded-lg transition-colors ${
+                            className={`w-8 h-8 shrink-0 inline-flex items-center justify-center rounded-lg border transition-colors cursor-pointer ${
                               p.isFeatured
-                                ? "bg-amber-50 text-amber-500 hover:bg-amber-100"
-                                : "text-stone-300 hover:text-amber-500 hover:bg-amber-50"
+                                ? "bg-amber-50 border-amber-300 text-amber-500 hover:bg-amber-100"
+                                : "bg-white border-stone-200 text-stone-400 hover:text-amber-500 hover:border-amber-300 hover:bg-amber-50"
                             }`}
                           >
                             {togglingFeaturedId === p.id ? (
-                              <Loader2 className="w-4 h-4 animate-spin text-amber-500" />
+                              <Loader2 className="w-4 h-4 shrink-0 animate-spin text-amber-500" />
                             ) : (
-                              <Star className={`w-4 h-4 ${p.isFeatured ? "fill-amber-400 text-amber-500" : ""}`} />
+                              <Star className={`w-4 h-4 shrink-0 ${p.isFeatured ? "fill-amber-400 text-amber-500" : ""}`} />
                             )}
                           </button>
 
                           {/* 1. Preview Eye Icon -> Exact Frontend Store View */}
                           <button
+                            type="button"
                             onClick={() => handleOpenPreview(p)}
                             title="Frontend Live Preview"
-                            className="p-1.5 rounded-lg hover:bg-brand-primaryLight text-stone-500 hover:text-[#B81D24] transition-colors"
+                            className="w-8 h-8 shrink-0 inline-flex items-center justify-center rounded-lg border border-stone-200 bg-white text-stone-600 hover:border-[#B81D24]/40 hover:bg-[#FDF2F2] hover:text-[#B81D24] transition-colors cursor-pointer"
                           >
-                            <Eye className="w-4 h-4" />
+                            <Eye className="w-4 h-4 shrink-0" />
                           </button>
 
                           {/* 2. Edit Pencil Icon -> Full Page Add/Edit View */}
                           <Link
                             href={`/admin/products/edit/${p.id}`}
                             title="Edit Product (Full Page)"
-                            className="p-1.5 rounded-lg hover:bg-brand-primaryLight text-stone-500 hover:text-[#B81D24] transition-colors inline-flex items-center justify-center"
+                            className="w-8 h-8 shrink-0 inline-flex items-center justify-center rounded-lg border border-stone-200 bg-white text-stone-600 hover:border-[#B81D24]/40 hover:bg-[#FDF2F2] hover:text-[#B81D24] transition-colors"
                           >
-                            <Edit2 className="w-4 h-4" />
+                            <Edit2 className="w-4 h-4 shrink-0" />
                           </Link>
 
                           {/* 3. Duplicate as draft */}
@@ -683,9 +684,9 @@ export default function AdminProductsPage() {
                             disabled={busyId === p.id}
                             title="Duplicate as unpublished draft"
                             aria-label={`Duplicate ${p.name}`}
-                            className="p-1.5 rounded-lg hover:bg-brand-primaryLight text-stone-500 hover:text-[#B81D24] transition-colors disabled:opacity-50"
+                            className="w-8 h-8 shrink-0 inline-flex items-center justify-center rounded-lg border border-stone-200 bg-white text-stone-600 hover:border-[#B81D24]/40 hover:bg-[#FDF2F2] hover:text-[#B81D24] transition-colors disabled:opacity-50 cursor-pointer"
                           >
-                            {busyId === p.id ? <Loader2 className="w-4 h-4 animate-spin" /> : <Copy className="w-4 h-4" />}
+                            {busyId === p.id ? <Loader2 className="w-4 h-4 shrink-0 animate-spin" /> : <Copy className="w-4 h-4 shrink-0" />}
                           </button>
 
                           {/* 4. Archive / Restore */}
@@ -696,9 +697,9 @@ export default function AdminProductsPage() {
                               disabled={busyId === p.id}
                               title="Restore (comes back as Unpublished)"
                               aria-label={`Restore ${p.name}`}
-                              className="p-1.5 rounded-lg hover:bg-emerald-50 text-stone-500 hover:text-emerald-700 transition-colors disabled:opacity-50"
+                              className="w-8 h-8 shrink-0 inline-flex items-center justify-center rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-colors disabled:opacity-50 cursor-pointer"
                             >
-                              <ArchiveRestore className="w-4 h-4" />
+                              <ArchiveRestore className="w-4 h-4 shrink-0" />
                             </button>
                           ) : (
                             <button
@@ -707,9 +708,9 @@ export default function AdminProductsPage() {
                               disabled={busyId === p.id}
                               title="Archive (hide from the shop, keep history)"
                               aria-label={`Archive ${p.name}`}
-                              className="p-1.5 rounded-lg hover:bg-stone-100 text-stone-500 hover:text-stone-800 transition-colors disabled:opacity-50"
+                              className="w-8 h-8 shrink-0 inline-flex items-center justify-center rounded-lg border border-stone-200 bg-white text-stone-600 hover:border-stone-400 hover:bg-stone-100 hover:text-stone-900 transition-colors disabled:opacity-50 cursor-pointer"
                             >
-                              <Archive className="w-4 h-4" />
+                              <Archive className="w-4 h-4 shrink-0" />
                             </button>
                           )}
 
@@ -720,12 +721,12 @@ export default function AdminProductsPage() {
                             disabled={deletingId === p.id}
                             title="Delete Product"
                             aria-label={`Delete ${p.name}`}
-                            className="p-1.5 rounded-lg hover:bg-red-50 text-stone-400 hover:text-red-500 transition-colors"
+                            className="w-8 h-8 shrink-0 inline-flex items-center justify-center rounded-lg border border-stone-200 bg-white text-stone-500 hover:border-red-300 hover:bg-red-50 hover:text-red-600 transition-colors cursor-pointer"
                           >
                             {deletingId === p.id ? (
-                              <Loader2 className="w-4 h-4 animate-spin text-red-500" />
+                              <Loader2 className="w-4 h-4 shrink-0 animate-spin text-red-500" />
                             ) : (
-                              <Trash2 className="w-4 h-4" />
+                              <Trash2 className="w-4 h-4 shrink-0" />
                             )}
                           </button>
                         </div>
